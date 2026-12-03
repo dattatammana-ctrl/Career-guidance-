@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Career Trainer</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--line:#dfe3e9;--pri:#0f6b66;--pri2:#0b524e;--priInk:#fff;--good:#0b7a3e;--goodbg:#e6f5ec;--bad:#b3261e;--badbg:#fdecea;--warn:#8a5a00;--warnbg:#fff4de;--info:#1f4e8c;--infobg:#e8f0fb;--code:#f0f2f5}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e6eaf0;--mut:#9aa6b6;--line:#2c3542;--pri:#3fb8b0;--pri2:#2e9993;--priInk:#07211f;--good:#5fd38d;--goodbg:#14301f;--bad:#ff8f86;--badbg:#3a1a18;--warn:#f2c15a;--warnbg:#33290e;--info:#8fb8f0;--infobg:#172538;--code:#222a35}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--pri)}code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto;font-size:.88em;line-height:1.45}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top b{font-size:1.05rem}.top .sp{flex:1}.prog{flex:1;max-width:340px}.barwrap{height:8px;background:var(--line);border-radius:6px;overflow:hidden}#bar{height:100%;background:var(--pri);width:0}
+#barText{font-size:.78rem;color:var(--mut)}
+.menu{display:none}.navtools{display:none;padding:14px 8px 0;border-top:1px solid var(--line);margin-top:14px}.navtools .btn{margin:0 6px 6px 0}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+#nav{width:270px;flex:none;border-right:1px solid var(--line);background:var(--card);padding:10px 8px 40px;overflow:auto;position:sticky;top:56px;height:calc(100vh - 56px)}
+.phase{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 8px 4px}
+.dayLink{display:grid;grid-template-columns:14px auto;gap:0 8px;align-items:center;text-decoration:none;color:var(--ink);padding:6px 8px;border-radius:8px;font-size:.92rem}
+.dayLink small{grid-column:2;color:var(--mut);font-size:.74rem;line-height:1.25}
+.dayLink:hover{background:var(--bg)}.dayLink.cur{background:var(--infobg)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);grid-row:1}
+.dayLink.part .dot{border-color:var(--pri)}.dayLink.done .dot{background:var(--pri);border-color:var(--pri)}
+#main{flex:1;max-width:900px;padding:22px 22px 80px;min-width:0}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .6em}h2{font-size:1.25rem;margin:1.6em 0 .6em}h3{font-size:1.05rem}
+.lead{font-size:1.08rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}.card span{color:var(--mut);font-size:.85rem}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px}
+.lesson li{margin:.35em 0}
+.note{background:var(--infobg);color:var(--ink);border-left:4px solid var(--info);padding:8px 12px;border-radius:6px;font-size:.92rem}
+.databar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:.85rem}
+.muted{color:var(--mut);font-size:.88rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.task.done{border-color:var(--pri)}
+.task header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--priInk);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.tag{font-size:.74rem;background:var(--code);padding:2px 8px;border-radius:20px;color:var(--mut)}.status{margin-left:auto;font-size:.8rem;color:var(--mut)}
+.task.done .status{color:var(--good);font-weight:600}
+.prompt{margin:6px 0 10px}.prompt p{margin:.4em 0}
+textarea,input.line{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea.code{font:.9rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;resize:vertical}
+textarea:focus,input.line:focus{outline:2px solid var(--pri);outline-offset:1px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}.opt:hover{background:var(--bg)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btn{font:inherit;font-size:.92rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--pri)}.btn.primary{background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}.btn.primary:hover{background:var(--pri2)}
+.btn.link{border:none;background:none;color:var(--pri);padding:8px 4px;text-decoration:underline}.btn.small{padding:5px 10px;font-size:.84rem}
+.btn:disabled{opacity:.55;cursor:wait}.hide{display:none!important}
+.msg{border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.95rem}.msg.good{background:var(--goodbg);color:var(--good)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.warn{background:var(--warnbg);color:var(--warn)}.msg.info{background:var(--infobg);color:var(--info)}.msg.err{background:var(--badbg);color:var(--bad)}
+.msg p{margin:.4em 0}.good{color:var(--good)}.bad{color:var(--bad)}
+.chk{list-style:none;padding:0;margin:.4em 0}.chk .ok{color:var(--good)}.chk .no{color:var(--bad)}
+.tw{overflow:auto;max-width:100%}table.res{border-collapse:collapse;font-size:.85rem;margin:6px 0;color:var(--ink)}table.res th,table.res td{border:1px solid var(--line);padding:4px 9px;text-align:left}table.res th{background:var(--code)}
+pre.out,pre.sol{color:var(--ink)}
+.scnlock{margin-top:26px;padding:14px 16px;border:2px dashed var(--line);border-radius:12px;color:var(--mut)}
+.scnhead{background:var(--infobg);border-radius:10px;padding:4px 14px}.rub{margin:8px 0}
+.pager{display:flex;justify-content:space-between;margin-top:30px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto}
+#modal .box{background:var(--card);border-radius:12px;max-width:920px;width:100%;padding:8px 20px 20px;position:relative}
+#modal .x{position:absolute;right:12px;top:10px}
+@media (max-width:820px){#barText{display:none}.navtools{display:block!important}.menu{display:inline-block}#nav{position:fixed;left:0;top:56px;z-index:30;transform:translateX(-100%);transition:transform .2s;width:84%;max-width:320px;height:calc(100vh - 56px)}body.navopen #nav{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}#main{padding:16px 14px 80px}.prog{max-width:none}.top .tb{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><button class="btn menu" data-act="menu" aria-label="Menu">&#9776;</button><a href="#home" style="text-decoration:none;color:inherit"><b>Data Career Trainer</b></a>
+<div class="prog"><div class="barwrap"><div id="bar"></div></div><div id="barText"></div></div><span class="sp"></span>
+<span class="tb"><button class="btn small" data-act="backup">Backup</button> <button class="btn small" data-act="restore">Restore</button> <button class="btn small" data-act="reset">Reset</button></span></div>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<div id="modal" class="hide"><div class="box"><button class="btn small x" data-act="close">Close</button><div id="modalBody"></div></div></div>
+<input type="file" id="file" accept="application/json" class="hide">
+<script>
+/* ===== core.js : data, helpers, comparison (no DOM) ===== */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const c = s => '<pre>' + esc(s) + '</pre>';
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+const SCHEMA = {
+  vendor_kpi: { cols: ['vendor', 'month', 'tasks_delivered', 'tasks_audited', 'errors_found', 'fte', 'cost_inr'], types: ['TEXT', 'TEXT', 'INTEGER', 'INTEGER', 'INTEGER', 'INTEGER', 'INTEGER'] },
+  defects: { cols: ['defect_id', 'vendor', 'month', 'category', 'severity'], types: ['INTEGER', 'TEXT', 'TEXT', 'TEXT', 'TEXT'] },
+  vendors: { cols: ['vendor', 'vendor_name', 'city', 'sla_error_pct'], types: ['TEXT', 'TEXT', 'TEXT', 'REAL'] }
+};
+
+const BASE = {
+  vendor_kpi: [
+    ['A', '2026-07', 12000, 1200, 60, 40, 2400000], ['A', '2026-08', 12500, 1250, 50, 40, 2400000],
+    ['A', '2026-09', 13000, 1300, 39, 41, 2460000], ['A', '2026-10', 13500, 1350, 81, 42, 2520000],
+    ['B', '2026-07', 9000, 900, 63, 30, 1500000], ['B', '2026-08', 9500, 950, 57, 30, 1500000],
+    ['B', '2026-09', 10000, 1000, 60, 31, 1550000], ['B', '2026-10', 10200, 1000, 40, 31, 1550000],
+    ['C', '2026-07', 7000, 700, 28, 25, 1250000], ['C', '2026-08', 7200, 720, 36, 25, 1250000],
+    ['C', '2026-09', 7500, 750, 30, 26, 1300000], ['C', '2026-10', 8000, 800, 64, 26, 1300000]
+  ],
+  defects: [
+    [1, 'A', '2026-10', 'Geometry', 'High'], [2, 'A', '2026-10', 'Attribute', 'Low'], [3, 'A', '2026-10', 'Geometry', 'High'],
+    [4, 'B', '2026-10', 'Attribute', 'Medium'], [5, 'B', '2026-10', 'Topology', 'High'], [6, 'C', '2026-10', 'Geometry', 'High'],
+    [7, 'C', '2026-10', 'Geometry', 'Medium'], [8, 'C', '2026-10', 'Topology', 'High'], [9, 'C', '2026-10', 'Attribute', 'Low'],
+    [10, 'A', '2026-09', 'Attribute', 'Low'], [11, 'B', '2026-09', 'Topology', 'Medium'], [12, 'C', '2026-09', 'Geometry', 'High']
+  ],
+  vendors: [['A', 'Alpha Geo', 'Hyderabad', 5.0], ['B', 'Beta Maps', 'Bengaluru', 5.0], ['C', 'Gamma Data', 'Pune', 4.0]]
+};
+
+function sqlLit(v) { if (v === null || v === undefined) return 'NULL'; if (typeof v === 'number') return String(v); return "'" + String(v).replace(/'/g, "''") + "'"; }
+function buildSetupSQL(data) {
+  let s = '';
+  for (const t of Object.keys(data)) {
+    const sc = SCHEMA[t];
+    s += `CREATE TABLE ${t} (${sc.cols.map((c_, i) => c_ + ' ' + sc.types[i]).join(', ')});\n`;
+    if (data[t].length) s += `INSERT INTO ${t} VALUES ${data[t].map(r => '(' + r.map(sqlLit).join(',') + ')').join(',')};\n`;
+  }
+  return s;
+}
+function toObjects(t, rows) { const cols = SCHEMA[t].cols; return rows.map(r => Object.fromEntries(cols.map((k, i) => [k, r[i]]))); }
+function pyData(data) { return { df: toObjects('vendor_kpi', data.vendor_kpi), defects: toObjects('defects', data.defects), vendors: toObjects('vendors', data.vendors) }; }
+function csvOf(t, rows) { return SCHEMA[t].cols.join(',') + '\n' + rows.map(r => r.join(',')).join('\n') + '\n'; }
+
+/* ---- result comparison ---- */
+function numEq(a, b) { const d = Math.abs(a - b); return d <= 0.0105 || d <= 1e-6 * Math.max(Math.abs(a), Math.abs(b)); }
+function cellEq(a, b) {
+  if (a === null || a === undefined || b === null || b === undefined) return (a === null || a === undefined) && (b === null || b === undefined);
+  if (typeof a === 'number' && typeof b === 'number') return numEq(a, b);
+  if (typeof a === 'boolean' || typeof b === 'boolean') return String(a).toLowerCase() === String(b).toLowerCase() || Number(a) === Number(b);
+  return String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+}
+function rowEq(x, y) { if (x.length !== y.length) return false; for (let i = 0; i < x.length; i++) if (!cellEq(x[i], y[i])) return false; return true; }
+function compareRows(u, r, ordered) {
+  const ur = u.rows, rr = r.rows;
+  if (rr.length === 0 && ur.length === 0) return { ok: true, msg: 'Matches: both return no rows.' };
+  if (ur.length === 0) return { ok: false, msg: `Your query returned no rows, but some are expected.` };
+  const uc = ur[0].length, rc = rr.length ? rr[0].length : uc;
+  if (uc !== rc) return { ok: false, msg: `Expected ${rc} column${rc > 1 ? 's' : ''} in the order given in the task, you returned ${uc}.` };
+  if (ur.length !== rr.length) return { ok: false, msg: `Your result has ${ur.length} row${ur.length === 1 ? '' : 's'}; the check expects ${rr.length}.` };
+  if (ordered) {
+    for (let i = 0; i < rr.length; i++) {
+      if (!rowEq(ur[i], rr[i])) {
+        let j = 0; while (j < rc && cellEq(ur[i][j], rr[i][j])) j++;
+        return { ok: false, msg: `Close, but row ${i + 1}, column ${j + 1} does not match (check values, rounding and sort order).` };
+      }
+    }
+    return { ok: true, msg: 'Correct. Rows, values and order all match.' };
+  }
+  const used = new Array(ur.length).fill(false); let missing = 0;
+  for (const row of rr) {
+    let found = -1;
+    for (let i = 0; i < ur.length; i++) if (!used[i] && rowEq(ur[i], row)) { found = i; break; }
+    if (found < 0) missing++; else used[found] = true;
+  }
+  if (missing) return { ok: false, msg: `Right shape, but ${missing} of ${rr.length} expected rows are not in your result (check filters, calculations and rounding).` };
+  return { ok: true, msg: 'Correct. All rows and values match.' };
+}
+
+/* ---- stats helper (sigma level) ---- */
+function normInv(p) {
+  const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  const cc = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  const pl = 0.02425, ph = 1 - pl; let q, r;
+  if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((cc[0] * q + cc[1]) * q + cc[2]) * q + cc[3]) * q + cc[4]) * q + cc[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p <= ph) { q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+  q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((cc[0] * q + cc[1]) * q + cc[2]) * q + cc[3]) * q + cc[4]) * q + cc[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+}
+function sigmaLevel(dpmo) { return normInv(1 - dpmo / 1e6) + 1.5; }
+
+/* ===== days_sql.js : Days 1-14 (SQL) ===== */
+const DAYS = [];
+const sql = (prompt, ref, o = {}) => ({ type: 'sql', prompt, ref, ...o });
+const py = (prompt, ref, o = {}) => ({ type: 'py', prompt, ref, ...o });
+const mcq = (prompt, options, answer, why) => ({ type: 'mcq', prompt, options, answer, why });
+const num = (prompt, answer, o = {}) => ({ type: 'num', prompt, answer, ...o });
+const pat = (prompt, checks, o = {}) => ({ type: 'pattern', prompt, checks, ...o });
+const rub = (prompt, rubric, o = {}) => ({ type: 'rubric', prompt, rubric, ...o });
+const D = (d, title, lesson, tasks, scn = []) => DAYS.push({ d, title, lesson, tasks, scn });
+const ERR = '100.0 * errors_found / tasks_audited';
+
+D(1, 'SELECT, WHERE, ORDER BY, LIMIT', `
+<p>Today you learn to pull the exact rows you need. Every basic query follows this order:</p>
+${c('SELECT column1, column2\nFROM table_name\nWHERE condition\nORDER BY column1 DESC\nLIMIT 5;')}
+<ul>
+<li><b>WHERE</b> filters rows: <code>=</code> <code>&gt;</code> <code>&lt;=</code> <code>AND</code> <code>OR</code> <code>IN ('A','B')</code>. Text goes in single quotes.</li>
+<li><b>ORDER BY</b> sorts. <code>DESC</code> = high to low. Add a second column to break ties: <code>ORDER BY vendor, month</code>.</li>
+<li><b>LIMIT n</b> keeps the first n rows (use it with ORDER BY to get a "top n").</li>
+<li><code>SELECT *</code> means all columns. Use it to explore, name columns when you need specific ones.</li>
+</ul>
+<p>Use <b>View data</b> (just below this lesson) to see the three tables: <code>vendor_kpi</code>, <code>defects</code>, <code>vendors</code>. Look at them before you write anything.</p>`, [
+  sql('Show all columns for vendor <code>B</code>, newest month first.', "SELECT * FROM vendor_kpi WHERE vendor='B' ORDER BY month DESC", { ordered: true, hint: 'FROM vendor_kpi, then filter on the vendor column, then sort the month column descending.' }),
+  sql('Show <code>vendor</code> and <code>month</code> for rows where <code>errors_found</code> is above 60. Sort by vendor, then month.', "SELECT vendor, month FROM vendor_kpi WHERE errors_found > 60 ORDER BY vendor, month", { ordered: true }),
+  sql('Show the 3 rows with the highest <code>tasks_delivered</code>. Columns: <code>vendor, month, tasks_delivered</code>, highest first.', "SELECT vendor, month, tasks_delivered FROM vendor_kpi ORDER BY tasks_delivered DESC LIMIT 3", { ordered: true }),
+  mcq('Which clause decides which rows are kept in the result?', ['ORDER BY', 'WHERE', 'LIMIT', 'FROM'], 1, 'WHERE filters rows. ORDER BY only sorts them and LIMIT only cuts the count.')
+], ['sql']);
+
+D(2, 'Aggregates: SUM, AVG, COUNT, GROUP BY, HAVING', `
+<p>Aggregates turn many rows into one number per group. This is what every vendor KPI review is made of.</p>
+${c('SELECT vendor, SUM(errors_found) AS total_errors\nFROM vendor_kpi\nGROUP BY vendor\nHAVING SUM(errors_found) > 200;')}
+<ul>
+<li><b>GROUP BY</b> makes one output row per group. Every non-aggregated column in SELECT must be in GROUP BY.</li>
+<li><b>WHERE</b> filters rows <i>before</i> grouping. <b>HAVING</b> filters groups <i>after</i> aggregating.</li>
+<li><code>AS</code> renames a column. <code>ROUND(x, 1)</code> rounds to 1 decimal.</li>
+<li><code>COUNT(*)</code> counts rows, <code>AVG</code> averages, <code>MIN</code>/<code>MAX</code> as expected.</li>
+</ul>`, [
+  sql('Total tasks delivered per vendor. Columns: <code>vendor, total_tasks</code>.', "SELECT vendor, SUM(tasks_delivered) AS total_tasks FROM vendor_kpi GROUP BY vendor"),
+  sql('Total errors per vendor, but only vendors with <b>more than 200</b> total errors. Columns: <code>vendor, total_errors</code>.', "SELECT vendor, SUM(errors_found) AS total_errors FROM vendor_kpi GROUP BY vendor HAVING SUM(errors_found) > 200", { must: [{ re: 'HAVING', label: 'HAVING' }], hint: 'The condition is on a SUM, so it cannot go in WHERE.' }),
+  sql('Average FTE per vendor, rounded to 1 decimal. Columns: <code>vendor, avg_fte</code>.', "SELECT vendor, ROUND(AVG(fte),1) AS avg_fte FROM vendor_kpi GROUP BY vendor"),
+  mcq('You want vendors whose <i>total</i> errors exceed 200. Which is correct?', ['WHERE SUM(errors_found) > 200', 'HAVING SUM(errors_found) > 200', 'GROUP BY SUM(errors_found) > 200', 'ORDER BY SUM(errors_found) > 200'], 1, 'Aggregates only exist after grouping, so the filter belongs in HAVING.')
+], ['sql']);
+
+D(3, 'Calculated columns and CASE WHEN', `
+<p>You can calculate new columns on the fly. Error rate and cost per task are the two you will use most.</p>
+${c("SELECT vendor,\n  ROUND(100.0 * errors_found / tasks_audited, 2) AS err_pct,\n  CASE WHEN 100.0 * errors_found / tasks_audited > 5 THEN 'Red'\n       WHEN 100.0 * errors_found / tasks_audited >= 4 THEN 'Amber'\n       ELSE 'Green' END AS status\nFROM vendor_kpi\nWHERE month = '2026-10';")}
+<ul>
+<li><b>Integer trap:</b> in SQLite <code>60/1200</code> is <code>0</code> because both are whole numbers. Multiply by <code>100.0</code> (or <code>1.0</code>) first.</li>
+<li><b>CASE WHEN</b> is the SQL version of IF / ELSE IF. The first matching branch wins, so order matters.</li>
+</ul>`, [
+  sql('For month <code>2026-10</code>, show <code>vendor</code> and error rate % rounded to 2 decimals as <code>err_pct</code>.', `SELECT vendor, ROUND(${ERR}, 2) AS err_pct FROM vendor_kpi WHERE month='2026-10'`, { hint: 'errors_found / tasks_audited, times 100.0 to avoid integer division.' }),
+  sql("For <code>2026-10</code>, show <code>vendor</code> and <code>status</code>: <b>Red</b> if error rate is above 5%, <b>Amber</b> if 4% to 5% (4 included), otherwise <b>Green</b>.", `SELECT vendor, CASE WHEN ${ERR} > 5 THEN 'Red' WHEN ${ERR} >= 4 THEN 'Amber' ELSE 'Green' END AS status FROM vendor_kpi WHERE month='2026-10'`, { must: [{ re: 'CASE', label: 'CASE WHEN' }] }),
+  sql('For <code>2026-10</code>, show <code>vendor</code> and <code>cost_per_task</code> (cost_inr / tasks_delivered, 2 decimals), cheapest first.', "SELECT vendor, ROUND(1.0*cost_inr/tasks_delivered, 2) AS cost_per_task FROM vendor_kpi WHERE month='2026-10' ORDER BY cost_per_task", { ordered: true }),
+  mcq('In SQLite, what does <code>SELECT 60 / 1200</code> return?', ['0.05', '5', '0', 'An error'], 2, 'Both numbers are integers, so SQLite does integer division. Use 60 * 1.0 / 1200.')
+], ['sql']);
+
+D(4, 'JOINs: combining tables', `
+<p>Real questions need more than one table. A JOIN matches rows using a shared column.</p>
+${c("SELECT v.vendor_name, k.month, k.errors_found\nFROM vendor_kpi k\nJOIN vendors v ON k.vendor = v.vendor\nWHERE k.month = '2026-10';")}
+<ul>
+<li><b>Aliases</b> (<code>k</code>, <code>v</code>) keep queries short. Prefix columns with the alias when both tables have that column.</li>
+<li><b>INNER JOIN</b> (plain JOIN) keeps only rows that match on both sides.</li>
+<li><b>LEFT JOIN</b> keeps every row from the left table, filling NULL where nothing matches. Use it when "zero" must still appear.</li>
+<li><b>Fan-out warning:</b> joining on a partial key (vendor but not month) multiplies rows and inflates counts.</li>
+</ul>`, [
+  sql('For <code>2026-10</code>, show <code>vendor_name, month, errors_found</code> (join <code>vendor_kpi</code> to <code>vendors</code>).', "SELECT v.vendor_name, k.month, k.errors_found FROM vendor_kpi k JOIN vendors v ON k.vendor=v.vendor WHERE k.month='2026-10'"),
+  sql("Count the <b>High</b> severity defects in <code>2026-10</code> per vendor. Columns: <code>vendor_name, high_defects</code>.", "SELECT v.vendor_name, COUNT(*) AS high_defects FROM defects d JOIN vendors v ON d.vendor=v.vendor WHERE d.month='2026-10' AND d.severity='High' GROUP BY v.vendor_name"),
+  sql('For <b>every</b> row of <code>vendor_kpi</code> show <code>vendor, month, defect_count</code>, including months with 0 defects. Sort by vendor, month.', "SELECT k.vendor, k.month, COUNT(d.defect_id) AS defect_count FROM vendor_kpi k LEFT JOIN defects d ON k.vendor=d.vendor AND k.month=d.month GROUP BY k.vendor, k.month ORDER BY k.vendor, k.month", { ordered: true, must: [{ re: 'LEFT\\s+JOIN', label: 'LEFT JOIN' }], hint: 'Join on both vendor and month. Count a column from the defects side so NULLs count as 0.' }),
+  mcq('Which join keeps every row from the left table even if there is no match?', ['INNER JOIN', 'LEFT JOIN', 'CROSS JOIN', 'JOIN ... USING'], 1, 'LEFT JOIN keeps all left rows and puts NULL for missing right-side values.')
+], ['sql']);
+
+D(5, 'Subqueries and comparing to an average', `
+<p>A subquery is a query inside a query. Use one when you need a number (like an average) to filter against.</p>
+${c("SELECT vendor\nFROM vendor_kpi\nWHERE month = '2026-10'\n  AND errors_found > (SELECT AVG(errors_found)\n                      FROM vendor_kpi\n                      WHERE month = '2026-10');")}
+<ul>
+<li>A subquery in <code>WHERE</code> that returns one value can be compared with <code>&gt;</code> or <code>=</code>.</li>
+<li>A <b>correlated</b> subquery refers to the outer row (e.g. "above <i>that vendor's own</i> average").</li>
+<li>Months are text like <code>'2026-09'</code>, and text dates in this format compare correctly: <code>month &gt;= '2026-09'</code>.</li>
+</ul>`, [
+  sql("Which vendors had a <code>2026-10</code> error rate <b>above the average</b> October error rate of all vendors? Column: <code>vendor</code>.", `SELECT vendor FROM vendor_kpi WHERE month='2026-10' AND ${ERR} > (SELECT AVG(${ERR}) FROM vendor_kpi WHERE month='2026-10')`, { hint: 'Average the per-row error rate, not the raw counts.' }),
+  sql('Total cost per month for months from <code>2026-09</code> onwards. Columns: <code>month, total_cost</code>, by month.', "SELECT month, SUM(cost_inr) AS total_cost FROM vendor_kpi WHERE month >= '2026-09' GROUP BY month ORDER BY month", { ordered: true }),
+  sql("List <code>vendor, month</code> where <code>tasks_delivered</code> is above <b>that vendor's own</b> average. Sort by vendor, month.", "SELECT vendor, month FROM vendor_kpi k WHERE tasks_delivered > (SELECT AVG(tasks_delivered) FROM vendor_kpi WHERE vendor = k.vendor) ORDER BY vendor, month", { ordered: true, hint: 'The inner query needs to know which vendor the outer row belongs to.' }),
+  mcq('A subquery used with <code>&gt;</code> in WHERE must return:', ['Many rows and many columns', 'A single value', 'A table name', 'Nothing'], 1, 'A comparison needs one value. If you need many values use IN.')
+], ['sql']);
+
+D(6, 'Mock test: write from a blank screen', `
+<p><b>Timed practice: 45 minutes.</b> No new concepts today. Combine everything from Days 1 to 5. Write each query yourself, run it, and only submit when the output looks right to you.</p>
+<p>Habits to practise: read the task twice, list the tables you need, decide GROUP BY before you write, check your row count against what you expect.</p>`, [
+  sql('For each vendor: <code>vendor, total_cost, total_tasks, cost_per_task</code> where cost_per_task = total_cost / total_tasks (2 decimals). Cheapest first.', "SELECT vendor, SUM(cost_inr) AS total_cost, SUM(tasks_delivered) AS total_tasks, ROUND(1.0*SUM(cost_inr)/SUM(tasks_delivered),2) AS cost_per_task FROM vendor_kpi GROUP BY vendor ORDER BY cost_per_task", { ordered: true }),
+  sql('Total defects per vendor. Columns: <code>vendor_name, city, total_defects</code>. Most defects first, then vendor_name.', "SELECT v.vendor_name, v.city, COUNT(d.defect_id) AS total_defects FROM vendors v LEFT JOIN defects d ON d.vendor=v.vendor GROUP BY v.vendor_name, v.city ORDER BY total_defects DESC, v.vendor_name", { ordered: true }),
+  sql("Every vendor-month where the error rate is <b>above that vendor's SLA</b> (<code>sla_error_pct</code>). Columns: <code>vendor_name, month, err_pct</code> (2 decimals). Sort by vendor_name, month.", `SELECT v.vendor_name, k.month, ROUND(100.0*k.errors_found/k.tasks_audited,2) AS err_pct FROM vendor_kpi k JOIN vendors v ON v.vendor=k.vendor WHERE 100.0*k.errors_found/k.tasks_audited > v.sla_error_pct ORDER BY v.vendor_name, k.month`, { ordered: true }),
+  sql('Count of <b>High</b> severity defects per category, most first (ties by category). Columns: <code>category, high_count</code>. Only categories that have High defects.', "SELECT category, COUNT(*) AS high_count FROM defects WHERE severity='High' GROUP BY category ORDER BY high_count DESC, category", { ordered: true })
+], ['sql']);
+
+D(7, 'Review: debug broken queries', `
+<p>Reviewing mistakes is how you stop making them. Each task below starts with a <b>broken query</b> already in the editor. Fix it so it returns the right result. The three bugs are the most common ones in real work: integer division, aggregate in WHERE, and fan-out joins.</p>
+<p>After the tasks, repeat any earlier task you needed hints for, from a blank editor.</p>`, [
+  sql("This should show October error rate % per vendor with decimals (2dp) as <code>err_pct</code>, but it shows zeros. Fix it.", "SELECT vendor, ROUND(100.0*errors_found/tasks_audited,2) AS err_pct FROM vendor_kpi WHERE month='2026-10'", { starter: "SELECT vendor, errors_found / tasks_audited * 100 AS err_pct\nFROM vendor_kpi\nWHERE month = '2026-10';" }),
+  sql("This should list vendors with <b>more than 200 total errors</b>, but it errors out. Fix it. Columns stay <code>vendor, total_errors</code>.", "SELECT vendor, SUM(errors_found) AS total_errors FROM vendor_kpi GROUP BY vendor HAVING SUM(errors_found) > 200", { starter: "SELECT vendor, SUM(errors_found) AS total_errors\nFROM vendor_kpi\nWHERE SUM(errors_found) > 200\nGROUP BY vendor;" }),
+  sql("This should give the number of defects per vendor (it must equal the number of rows in <code>defects</code> for that vendor), but the numbers are inflated. Fix it. Columns: <code>vendor, defects</code>.", "SELECT vendor, COUNT(*) AS defects FROM defects GROUP BY vendor", { starter: "SELECT k.vendor, COUNT(d.defect_id) AS defects\nFROM vendor_kpi k\nJOIN defects d ON k.vendor = d.vendor\nGROUP BY k.vendor;", hint: 'Joining on vendor only repeats each defect once per month. Do you even need vendor_kpi here?' }),
+  rub('In 3 or 4 sentences, explain to a colleague the difference between <b>WHERE</b> and <b>HAVING</b>, with one example from vendor data.', ['Says WHERE filters rows before grouping', 'Says HAVING filters groups after aggregation', 'Mentions that aggregates (SUM, COUNT) can only be used in HAVING', 'Gives a concrete example (for example vendors with total errors above a number)'])
+], ['sql']);
+
+D(8, 'CTEs: name your steps', `
+<p>A <b>CTE</b> (<code>WITH</code>) gives a name to an intermediate result so long queries read top to bottom.</p>
+${c("WITH rate AS (\n  SELECT vendor, month,\n         100.0 * errors_found / tasks_audited AS err_pct\n  FROM vendor_kpi\n)\nSELECT vendor, month, ROUND(err_pct, 2) AS err_pct\nFROM rate\nWHERE err_pct >= 6;")}
+<ul>
+<li>Write step 1 as a CTE, then query it like a table. Chain several: <code>WITH a AS (...), b AS (...)</code>.</li>
+<li>Same speed as a subquery in most engines. The win is readability, and you can reuse the CTE inside the same statement.</li>
+<li>Snowflake, BigQuery, SQL Server, PostgreSQL and SQLite all support CTEs, so this travels with you.</li>
+</ul>`, [
+  sql('Using a CTE: compute error rate per vendor-month, then list rows where it is <b>6% or more</b>. Columns: <code>vendor, month, err_pct</code> (2 decimals).', `WITH r AS (SELECT vendor, month, ${ERR} AS e FROM vendor_kpi) SELECT vendor, month, ROUND(e,2) AS err_pct FROM r WHERE e >= 6`, { must: [{ re: '\\bWITH\\b', label: 'a WITH (CTE)' }] }),
+  sql("Using a CTE: October cost per task per vendor, then keep vendors <b>below</b> the October average cost per task. Columns: <code>vendor, cost_per_task</code> (2 decimals).", "WITH c AS (SELECT vendor, 1.0*cost_inr/tasks_delivered AS cpt FROM vendor_kpi WHERE month='2026-10') SELECT vendor, ROUND(cpt,2) AS cost_per_task FROM c WHERE cpt < (SELECT AVG(cpt) FROM c)", { must: [{ re: '\\bWITH\\b', label: 'a WITH (CTE)' }] }),
+  sql("Portfolio view: for each month, the <b>overall</b> error rate across all vendors (sum of errors / sum of audited, not an average of rates). Columns: <code>month, overall_err_pct</code> (2 decimals), by month.", "WITH m AS (SELECT month, SUM(errors_found) AS e, SUM(tasks_audited) AS a FROM vendor_kpi GROUP BY month) SELECT month, ROUND(100.0*e/a,2) AS overall_err_pct FROM m ORDER BY month", { ordered: true, hint: 'Average of rates and rate of sums give different answers. Use the second.' }),
+  mcq('What is the main benefit of a CTE over a deeply nested subquery?', ['It is always faster', 'It reads step by step and can be reused in the same query', 'It permanently stores the data', 'It avoids needing GROUP BY'], 1, 'CTEs are mainly for readability and reuse. They do not store data permanently.')
+], ['sql']);
+
+D(9, 'Window functions: RANK and ROW_NUMBER', `
+<p>A <b>window function</b> calculates across related rows <i>without collapsing them</i>, unlike GROUP BY.</p>
+${c("SELECT vendor,\n  ROUND(100.0*errors_found/tasks_audited,2) AS err_pct,\n  RANK() OVER (ORDER BY 1.0*errors_found/tasks_audited) AS rnk\nFROM vendor_kpi\nWHERE month = '2026-10';")}
+<ul>
+<li><code>OVER (ORDER BY ...)</code> defines the ranking order. <code>PARTITION BY col</code> restarts the ranking for each group.</li>
+<li><b>ROW_NUMBER</b> gives unique 1,2,3. <b>RANK</b> gives ties the same number and skips the next (1,1,3).</li>
+<li>You cannot filter on a window function in WHERE. Put it in a CTE/subquery, then filter. (Snowflake also has <code>QUALIFY</code>.)</li>
+<li>Classic use: "latest row per vendor": <code>ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY month DESC)</code> then keep <code>rn = 1</code>.</li>
+</ul>`, [
+  sql("Rank vendors for <code>2026-10</code> by error rate, <b>lowest first</b> (1 = best). Columns: <code>vendor, err_pct</code> (2 decimals), <code>rnk</code>. Sort by rnk.", `SELECT vendor, ROUND(${ERR},2) AS err_pct, RANK() OVER (ORDER BY ${ERR}) AS rnk FROM vendor_kpi WHERE month='2026-10' ORDER BY rnk`, { ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] }),
+  sql("For each vendor, find the month with the <b>most errors</b>. Columns: <code>vendor, month, errors_found</code>. Sort by vendor.", "WITH x AS (SELECT vendor, month, errors_found, ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY errors_found DESC) AS rn FROM vendor_kpi) SELECT vendor, month, errors_found FROM x WHERE rn = 1 ORDER BY vendor", { ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }], hint: 'Number the rows inside each vendor, then keep number 1 in an outer query.' }),
+  sql("Return the <b>latest month's row</b> for each vendor. Columns: <code>vendor, month, tasks_delivered</code>. Use ROW_NUMBER. Sort by vendor.", "WITH x AS (SELECT vendor, month, tasks_delivered, ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY month DESC) AS rn FROM vendor_kpi) SELECT vendor, month, tasks_delivered FROM x WHERE rn = 1 ORDER BY vendor", { ordered: true, must: [{ re: 'ROW_NUMBER', label: 'ROW_NUMBER()' }] }),
+  mcq('Two vendors tie for best. Which function numbers them 1, 1, 3?', ['ROW_NUMBER()', 'RANK()', 'COUNT()', 'LAG()'], 1, 'RANK gives ties the same number and skips ahead. ROW_NUMBER never repeats a number.')
+], ['sql']);
+
+D(10, 'LAG: month-over-month change', `
+<p><b>LAG(col)</b> reads the previous row's value inside the window, and <b>LEAD</b> reads the next. This is how you calculate trends.</p>
+${c("SELECT vendor, month,\n  e - LAG(e) OVER (PARTITION BY vendor ORDER BY month) AS change\nFROM (SELECT vendor, month, 100.0*errors_found/tasks_audited AS e\n      FROM vendor_kpi);")}
+<ul>
+<li>Always <code>PARTITION BY vendor</code>, otherwise vendor A's last month gets compared to vendor B's first month.</li>
+<li>The first month of each vendor has no previous row, so the change is <b>NULL</b>. That is expected.</li>
+<li>Typical review question: "Which vendors got worse by more than N points?" Build rate, then LAG in a CTE, then filter.</li>
+</ul>`, [
+  sql("For every vendor-month: <code>vendor, month, err_pct, change</code> where change = this month's error rate minus the previous month's for the same vendor (round both to 2 decimals; first month is NULL). Sort by vendor, month.", `WITH r AS (SELECT vendor, month, ${ERR} AS e FROM vendor_kpi) SELECT vendor, month, ROUND(e,2) AS err_pct, ROUND(e - LAG(e) OVER (PARTITION BY vendor ORDER BY month),2) AS change FROM r ORDER BY vendor, month`, { ordered: true, must: [{ re: 'LAG', label: 'LAG()' }] }),
+  sql("Vendor-months where the error rate worsened by <b>more than 2 percentage points</b> vs the previous month. Columns: <code>vendor, month, change</code> (2 decimals). Sort by vendor, month.", `WITH r AS (SELECT vendor, month, ${ERR} AS e FROM vendor_kpi), c AS (SELECT vendor, month, e - LAG(e) OVER (PARTITION BY vendor ORDER BY month) AS change FROM r) SELECT vendor, month, ROUND(change,2) AS change FROM c WHERE change > 2 ORDER BY vendor, month`, { ordered: true, must: [{ re: 'LAG', label: 'LAG()' }] }),
+  sql("Find vendor-months where the error rate rose <b>two months in a row</b> (this month's change &gt; 0 and last month's change &gt; 0). Columns: <code>vendor, month</code>. Use LAG. Expect an empty result on this data, and that is a valid answer.", `WITH r AS (SELECT vendor, month, ${ERR} AS e FROM vendor_kpi), c AS (SELECT vendor, month, e - LAG(e) OVER (PARTITION BY vendor ORDER BY month) AS ch FROM r), d AS (SELECT vendor, month, ch, LAG(ch) OVER (PARTITION BY vendor ORDER BY month) AS prev_ch FROM c) SELECT vendor, month FROM d WHERE ch > 0 AND prev_ch > 0`, { must: [{ re: 'LAG', label: 'LAG()' }], hint: 'Apply LAG twice: first to get the change, then LAG of that change.' }),
+  mcq('Why do we write <code>LAG(e) OVER (PARTITION BY vendor ORDER BY month)</code>?', ['To sort the final output', 'So each vendor is compared only with its own previous month', 'To remove NULLs', 'To group rows into one'], 1, 'PARTITION BY restarts the window per vendor, ORDER BY defines what "previous" means.')
+], ['sql']);
+
+D(11, 'Running totals and share of total', `
+<p>Aggregate functions become window functions when you add <code>OVER</code>.</p>
+${c("-- running total\nSUM(cost_inr) OVER (PARTITION BY vendor ORDER BY month)\n\n-- share of the total across all rows\n100.0 * cost_inr / SUM(cost_inr) OVER ()")}
+<ul>
+<li><code>OVER ()</code> with nothing inside = the whole result set. Great for "% of total".</li>
+<li><code>SUM(...) OVER (... ORDER BY month)</code> accumulates from the first row up to the current one (a running total).</li>
+<li>Filter first (<code>WHERE month = '2026-10'</code>) and the window only sees the filtered rows.</li>
+</ul>`, [
+  sql("Running total of <code>cost_inr</code> for vendor <code>B</code>. Columns: <code>month, cost_inr, running_cost</code>. By month.", "SELECT month, cost_inr, SUM(cost_inr) OVER (ORDER BY month) AS running_cost FROM vendor_kpi WHERE vendor='B' ORDER BY month", { ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] }),
+  sql("For <code>2026-10</code>, each vendor's <b>share of total cost</b> as a percentage with 1 decimal. Columns: <code>vendor, cost_share_pct</code>. Sort by vendor.", "SELECT vendor, ROUND(100.0*cost_inr/SUM(cost_inr) OVER (),1) AS cost_share_pct FROM vendor_kpi WHERE month='2026-10' ORDER BY vendor", { ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] }),
+  sql("Cumulative errors per vendor over time. Columns: <code>vendor, month, errors_found, cum_errors</code>. Sort by vendor, month.", "SELECT vendor, month, errors_found, SUM(errors_found) OVER (PARTITION BY vendor ORDER BY month) AS cum_errors FROM vendor_kpi ORDER BY vendor, month", { ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] }),
+  mcq('What does <code>SUM(x) OVER ()</code> return on every row?', ['The row value', 'The total of x across all rows in the result', 'A running total', 'NULL'], 1, 'An empty OVER() means one window containing all rows, so every row sees the grand total.')
+], ['sql']);
+
+D(12, 'Snowflake: what changes', `
+<p>Snowflake is the cloud warehouse many employers use. 90% of what you learned works unchanged. Today is the short list of differences, and practice in a real trial account (the checks below are about the concepts and the numbers you get in Snowflake).</p>
+<ul>
+<li><b>Set up:</b> sign up for the 30-day Snowflake trial, create a database and schema, and a small warehouse (size X-Small). Load the CSVs from <b>Data</b> using Snowsight: <i>Data &gt; Add Data &gt; Load data into a table</i>.</li>
+<li><b>Cost control:</b> a <i>warehouse</i> is the compute you pay for. Set <b>auto-suspend</b> to 1 minute and suspend it when done.</li>
+<li><b>QUALIFY</b> filters on window functions directly, no CTE needed.</li>
+<li><b>DATE_TRUNC('month', d)</b> rounds a date to the first of its month. <b>TRY_CAST</b> converts types and gives NULL instead of an error.</li>
+</ul>
+${c("SELECT *\nFROM vendor_kpi\nQUALIFY ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY month DESC) = 1;")}`, [
+  mcq('What does QUALIFY do in Snowflake?', ['Renames columns', 'Filters rows using the result of a window function', 'Joins two tables', 'Creates a warehouse'], 1, 'QUALIFY is to window functions what HAVING is to GROUP BY.'),
+  pat('Write a Snowflake query that returns the <b>latest month row per vendor</b> from <code>vendor_kpi</code> using <code>QUALIFY</code>. (You cannot run QUALIFY in this tool, so it is checked for the right pieces.)', [
+    { re: 'SELECT', label: 'SELECT' }, { re: 'FROM\\s+vendor_kpi', label: 'FROM vendor_kpi' }, { re: 'QUALIFY', label: 'QUALIFY' },
+    { re: 'ROW_NUMBER\\s*\\(\\s*\\)', label: 'ROW_NUMBER()' }, { re: 'PARTITION\\s+BY\\s+vendor', label: 'PARTITION BY vendor' }, { re: 'ORDER\\s+BY\\s+month\\s+DESC', label: 'ORDER BY month DESC' }
+  ], { model: "SELECT * FROM vendor_kpi\nQUALIFY ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY month DESC) = 1;" }),
+  pat("Write the Snowflake expression that rounds a date column called <code>order_date</code> to the start of its month.", [{ re: "DATE_TRUNC\\s*\\(\\s*'month'\\s*,\\s*order_date\\s*\\)", label: "DATE_TRUNC('month', order_date)" }], { model: "DATE_TRUNC('month', order_date)" }),
+  mcq('A warehouse in Snowflake is left running overnight by mistake. What is the main risk?', ['Data loss', 'Wasted credits (cost)', 'Tables are deleted', 'Queries return wrong results'], 1, 'Compute is billed while the warehouse runs. Use auto-suspend and suspend manually when you finish.'),
+  num('<b>Hands-on:</b> load <code>vendor_kpi.csv</code> into Snowflake and run <code>SELECT SUM(tasks_delivered) FROM vendor_kpi WHERE vendor = \'A\'</code>. Type the number you get.', 51000, { tol: 0.5, hint: 'Check you loaded all 12 rows and used the right column.' })
+], []);
+
+D(13, 'Mock test: advanced SQL', `
+<p><b>Timed practice: 60 minutes.</b> Four business questions, the kind asked in interviews and in real vendor reviews. Combine CTEs, joins, window functions and LAG. Use <b>View data</b> to re-read the tables if needed.</p>`, [
+  sql("For <code>2026-10</code>: <code>vendor_name, err_pct</code> (2 decimals), <code>rnk</code> (1 = lowest error rate) and <code>high_defects</code> (High severity defects in that month, 0 if none). Sort by rnk.", `WITH o AS (SELECT vendor, ${ERR} AS e FROM vendor_kpi WHERE month='2026-10'), h AS (SELECT vendor, COUNT(*) AS n FROM defects WHERE month='2026-10' AND severity='High' GROUP BY vendor) SELECT v.vendor_name, ROUND(o.e,2) AS err_pct, RANK() OVER (ORDER BY o.e) AS rnk, COALESCE(h.n,0) AS high_defects FROM o JOIN vendors v ON v.vendor=o.vendor LEFT JOIN h ON h.vendor=o.vendor ORDER BY rnk`, { ordered: true }),
+  sql("For each vendor, the month with its <b>highest error rate</b>. Columns: <code>vendor, month, err_pct</code> (2 decimals). Sort by vendor.", `WITH r AS (SELECT vendor, month, ${ERR} AS e, ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY ${ERR} DESC) AS rn FROM vendor_kpi) SELECT vendor, month, ROUND(e,2) AS err_pct FROM r WHERE rn=1 ORDER BY vendor`, { ordered: true }),
+  sql("Portfolio trend: per month <code>month, total_tasks, total_cost, cost_per_task</code> (2 decimals) and <code>change</code> = cost_per_task minus the previous month's (2 decimals, NULL for the first month). Sort by month.", "WITH m AS (SELECT month, SUM(tasks_delivered) AS t, SUM(cost_inr) AS c FROM vendor_kpi GROUP BY month) SELECT month, t AS total_tasks, c AS total_cost, ROUND(1.0*c/t,2) AS cost_per_task, ROUND(1.0*c/t - LAG(1.0*c/t) OVER (ORDER BY month),2) AS change FROM m ORDER BY month", { ordered: true, must: [{ re: 'LAG', label: 'LAG()' }] }),
+  sql("Vendors that <b>never</b> had a monthly error rate above 6%. Column: <code>vendor_name</code>.", `SELECT v.vendor_name FROM vendors v JOIN vendor_kpi k ON k.vendor=v.vendor GROUP BY v.vendor_name HAVING MAX(${ERR.replace('errors_found', 'k.errors_found').replace('tasks_audited', 'k.tasks_audited')}) <= 6`)
+], ['sql']);
+
+D(14, 'Review: window function debugging', `
+<p>Today you fix the two most common window-function mistakes, then rehearse explaining SQL out loud. Interviewers care as much about how you explain a query as whether it runs.</p>`, [
+  sql("This should show, for each month, the vendor with the <b>most errors</b>, but it fails. Fix it. Columns: <code>vendor, month</code>. Sort by month.", "WITH x AS (SELECT vendor, month, RANK() OVER (PARTITION BY month ORDER BY errors_found DESC) AS r FROM vendor_kpi) SELECT vendor, month FROM x WHERE r = 1 ORDER BY month", { ordered: true, starter: "SELECT vendor, month,\n  RANK() OVER (PARTITION BY month ORDER BY errors_found DESC) AS r\nFROM vendor_kpi\nWHERE r = 1;", hint: 'A window function result cannot be filtered in the same SELECT. Wrap it first.' }),
+  sql("This should give each vendor's change in <code>errors_found</code> versus its own previous month (NULL for the first month), but it compares across vendors. Fix it. Columns: <code>vendor, month, chg</code>. Sort by vendor, month.", "SELECT vendor, month, errors_found - LAG(errors_found) OVER (PARTITION BY vendor ORDER BY month) AS chg FROM vendor_kpi ORDER BY vendor, month", { ordered: true, starter: "SELECT vendor, month,\n  errors_found - LAG(errors_found) OVER (ORDER BY month) AS chg\nFROM vendor_kpi\nORDER BY vendor, month;" }),
+  rub('Explain aloud (then summarise here in 4 to 6 sentences): what is the difference between <b>GROUP BY</b>, a <b>window function</b> and a <b>CTE</b>? Use vendor data in your example.', ['Says GROUP BY collapses rows to one per group', 'Says a window function keeps all rows and adds a calculated column', 'Says a CTE is a named intermediate result for readability', 'Gives at least one vendor example (rank, running total, error rate)', 'Is clear enough for a non-technical manager']),
+  mcq('Which query pattern gives you the <b>top 1 row per group</b>?', ['ORDER BY ... LIMIT 1', 'ROW_NUMBER() OVER (PARTITION BY group ORDER BY ...) then keep 1', 'GROUP BY with HAVING', 'SELECT DISTINCT'], 1, 'ORDER BY ... LIMIT 1 gives one row overall. Partitioned ROW_NUMBER gives one per group.')
+], ['sql']);
+
+/* ===== days_py.js : Days 15-21 (Python and ML) ===== */
+const PYNOTE = '<p class="note">How Python tasks work: the data is already loaded as <code>df</code> (the <code>vendor_kpi</code> table), <code>defects</code> and <code>vendors</code>. <code>pd</code> (pandas) and <code>np</code> (numpy) are imported. Put your final answer in a variable named <code>result</code>. The first Python task loads the engine, which takes 20 to 40 seconds once.</p>';
+
+D(15, 'Python basics for analysts', `
+<p>You only need a small slice of Python to automate analyst work: variables, lists, dictionaries, loops and functions.</p>
+${c("rates = {'A': 6.0, 'B': 4.0, 'C': 8.0}      # dictionary: key -> value\nbad = [v for v, r in rates.items() if r > 5]   # list comprehension\n\ndef rag(x):                                   # function\n    if x > 5:\n        return 'Red'\n    elif x >= 4:\n        return 'Amber'\n    return 'Green'\n\nprint(sum([60, 50, 39]) / 3)")}
+<ul>
+<li><b>Indentation is syntax.</b> Four spaces after <code>if</code>, <code>for</code>, <code>def</code>.</li>
+<li><b>list</b> = ordered, <b>dict</b> = lookup by key, <b>tuple</b> = fixed list.</li>
+<li>Be able to explain every line you write. If AI generates it, you must be able to say what it does.</li>
+</ul>${PYNOTE}`, [
+  py('The dictionary <code>rates</code> (vendor to error rate %) is already defined: <code>{"A": 6.0, "B": 4.0, "C": 8.0}</code>. Set <code>result</code> to the <b>list of vendors with a rate above 5</b>, sorted alphabetically.', "result = sorted([v for v, r in rates.items() if r > 5])", { setup: "rates = {'A': 6.0, 'B': 4.0, 'C': 8.0}", ordered: true, starter: "# rates is already defined\nresult = " }),
+  py('Define a function <code>rag(x)</code> that returns <code>"Red"</code> if x &gt; 5, <code>"Amber"</code> if 4 &lt;= x &lt;= 5, otherwise <code>"Green"</code>. The checker will call your function on several values.', "def rag(x):\n    if x > 5:\n        return 'Red'\n    elif x >= 4:\n        return 'Amber'\n    return 'Green'\nresult = [rag(6), rag(4.5), rag(3.9), rag(4), rag(5)]", { post: "result = [rag(6), rag(4.5), rag(3.9), rag(4), rag(5)]", ordered: true, starter: "def rag(x):\n    pass\n" }),
+  py('Lists <code>errors</code> and <code>audited</code> hold vendor A\'s four months. Set <code>result</code> to the <b>overall error rate %</b> (sum of errors / sum of audited, times 100), rounded to 2 decimals.', "result = round(sum(errors) / sum(audited) * 100, 2)", { setup: "errors = [60, 50, 39, 81]\naudited = [1200, 1250, 1300, 1350]", hint: 'Sum first, then divide. Do not average four separate rates.' }),
+  mcq('You need to look up a vendor\'s SLA by vendor code. Which structure fits best?', ['list', 'dict', 'tuple', 'string'], 1, 'A dict maps a key (vendor code) to a value (SLA) and looks it up instantly.')
+], ['sql', 'py']);
+
+D(16, 'pandas: DataFrames, filters, groupby', `
+<p><b>pandas</b> is Excel + SQL in Python. A <code>DataFrame</code> is a table.</p>
+${c("df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']   # new column\noct = df[df['month'] == '2026-10']                                # filter rows\nboth = df[(df['month'] == '2026-10') & (df['vendor'] == 'A')]     # AND needs & and ( )\ndf.groupby('vendor')['err_pct'].mean()                            # GROUP BY ... AVG\ndf.groupby('vendor')['tasks_delivered'].sum().sort_values(ascending=False)")}
+<ul>
+<li>SQL to pandas: WHERE = <code>df[condition]</code>, SELECT cols = <code>df[['a','b']]</code>, GROUP BY = <code>groupby</code>, ORDER BY = <code>sort_values</code>.</li>
+<li>Use <code>&amp;</code> and <code>|</code> (not <code>and</code>/<code>or</code>) and wrap each condition in parentheses.</li>
+</ul>${PYNOTE}`, [
+  py("<code>df</code> has no error rate column yet. Add <code>err_pct</code> = errors_found / tasks_audited * 100, then set <code>result</code> to the rows for <code>2026-10</code> with only the columns <code>vendor</code> and <code>err_pct</code>.", "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nresult = df[df['month'] == '2026-10'][['vendor', 'err_pct']]"),
+  py("Set <code>result</code> to the <b>average error rate %</b> per vendor, rounded to 2 decimals (one row per vendor).", "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nresult = df.groupby('vendor')['err_pct'].mean().round(2)"),
+  py("Set <code>result</code> to <b>total tasks_delivered per vendor</b>, highest first.", "result = df.groupby('vendor')['tasks_delivered'].sum().sort_values(ascending=False)", { ordered: true }),
+  mcq("Which expression keeps rows where month is '2026-10' <b>and</b> vendor is 'A'?", ["df[df.month=='2026-10' and df.vendor=='A']", "df[(df.month=='2026-10') & (df.vendor=='A')]", "df[df.month=='2026-10', df.vendor=='A']", "df.filter(month='2026-10', vendor='A')"], 1, 'Use & between conditions and put each condition in parentheses.')
+], ['sql', 'py']);
+
+D(17, 'Automation: apply, pivot, reusable functions', `
+<p>This is the day that replaces hours of manual Excel work. Three tools: <code>apply</code> (run a function on every value), <code>pivot</code> (reshape), and wrapping steps into a <b>function</b> you can re-run every month.</p>
+${c("df['status'] = df['err_pct'].apply(rag)\n\ndf.pivot(index='vendor', columns='month', values='err_pct').round(2)\n\ndef build_report(d):\n    d = d.copy()                       # never modify the caller's data\n    d['err_pct'] = 100 * d['errors_found'] / d['tasks_audited']\n    return d.groupby('vendor')['err_pct'].mean().round(2).reset_index()\n\n# build_report(df).to_excel('report.xlsx', index=False)")}
+<ul>
+<li>A function is a <b>repeatable process</b>: next month you change the input file, not the logic.</li>
+<li><code>index=False</code> in <code>to_excel</code> stops pandas writing its internal row numbers as a column. (Excel export needs the openpyxl package on your own computer.)</li>
+</ul>${PYNOTE}`, [
+  py("Add a <code>status</code> column to <code>df</code> using <code>apply</code>: error rate &gt; 5 is Red, 4 to 5 is Amber, else Green. Then <code>result</code> = the <code>2026-10</code> rows, columns <code>vendor, status</code>.", "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\ndef rag(x):\n    if x > 5:\n        return 'Red'\n    elif x >= 4:\n        return 'Amber'\n    return 'Green'\ndf['status'] = df['err_pct'].apply(rag)\nresult = df[df['month'] == '2026-10'][['vendor', 'status']]"),
+  py("Build a pivot table: rows = vendor, columns = month, values = error rate % rounded to 2 decimals. Set <code>result</code> to it.", "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nresult = df.pivot(index='vendor', columns='month', values='err_pct').round(2)"),
+  py("Write <code>build_report(d)</code> that takes the KPI DataFrame and returns a DataFrame with exactly 3 columns in this order: <code>vendor</code>, <code>avg_err_pct</code> (average monthly error rate, 2 decimals), <code>latest_status</code> (Red if &gt; 5, Amber if 4 to 5, else Green, for the vendor's latest month). The checker calls <code>build_report(df)</code>.", "def rag(x):\n    if x > 5:\n        return 'Red'\n    elif x >= 4:\n        return 'Amber'\n    return 'Green'\ndef build_report(d):\n    d = d.copy()\n    d['err_pct'] = 100 * d['errors_found'] / d['tasks_audited']\n    avg = d.groupby('vendor')['err_pct'].mean().round(2)\n    last = d.sort_values('month').groupby('vendor').tail(1).set_index('vendor')['err_pct'].apply(rag)\n    return pd.DataFrame({'avg_err_pct': avg, 'latest_status': last}).reset_index()\nresult = build_report(df)", { post: "result = build_report(df)", starter: "def build_report(d):\n    d = d.copy()\n    # your steps here\n    return d\n", hint: 'Compute err_pct, average per vendor, take each vendor\'s last month row, apply the status rule, combine.' }),
+  mcq('Which call saves a DataFrame to Excel without the extra index column?', ["df.to_excel('r.xlsx', index=False)", "df.save('r.xlsx')", "df.to_excel('r.xlsx', header=False)", "df.export('r.xlsx')"], 0, 'to_excel with index=False writes only your columns.')
+], ['sql', 'py']);
+
+D(18, 'Data quality checks and choosing a chart', `
+<p>Before any analysis, check the data. Bad inputs cause more wrong decisions than bad maths.</p>
+${c("df.duplicated().sum()          # number of duplicate rows\ndf.isna().sum()                # missing values per column\ndf.drop_duplicates().dropna()  # a cleaned copy\n\nm, s = df['err_pct'].mean(), df['err_pct'].std()\noutliers = df[df['err_pct'] > m + s]   # simple 'unusually high' flag")}
+<ul>
+<li>Quality checklist: duplicates, missing values, impossible values (negative counts, rate above 100%), and totals that do not reconcile with the source.</li>
+<li>Chart choice: <b>trend over time</b> = line; <b>compare categories</b> = bar; <b>parts of a whole</b> = stacked bar or 100% bar (avoid pie with many slices); <b>relationship</b> = scatter; <b>ranked causes</b> = Pareto.</li>
+</ul>${PYNOTE}<p class="note">Today's quality tasks use a deliberately messy table called <code>dirty</code> (the KPI table with 2 duplicated rows and 2 missing values).</p>`, [
+  py("In <code>dirty</code>, count the duplicate rows and the total number of missing cells. Set <code>result = {'duplicates': ..., 'missing': ...}</code> using whole numbers.", "result = {'duplicates': int(dirty.duplicated().sum()), 'missing': int(dirty.isna().sum().sum())}", { setup: "dirty = pd.concat([df, df.iloc[[0, 5]]], ignore_index=True).astype({'tasks_audited': 'float64', 'cost_inr': 'float64'})\ndirty.loc[2, 'tasks_audited'] = np.nan\ndirty.loc[7, 'cost_inr'] = np.nan" }),
+  py("How many rows does <code>dirty</code> have after removing duplicates <b>and</b> rows with any missing value? Set <code>result</code> to that number.", "result = len(dirty.drop_duplicates().dropna())", { setup: "dirty = pd.concat([df, df.iloc[[0, 5]]], ignore_index=True).astype({'tasks_audited': 'float64', 'cost_inr': 'float64'})\ndirty.loc[2, 'tasks_audited'] = np.nan\ndirty.loc[7, 'cost_inr'] = np.nan" }),
+  py("Flag unusual months: add <code>err_pct</code> to <code>df</code>, then <code>result</code> = rows (columns <code>vendor, month</code>) where err_pct is <b>more than one standard deviation above the mean</b> of all rows (use <code>.mean()</code> and <code>.std()</code>).", "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nm = df['err_pct'].mean()\ns = df['err_pct'].std()\nresult = df[df['err_pct'] > m + s][['vendor', 'month']]"),
+  mcq('You want to show how a vendor\'s error rate changed over 12 months. Best chart?', ['Pie chart', 'Line chart', 'Scatter plot', 'Treemap'], 1, 'Time on the x-axis with a continuous measure is exactly what a line chart is for.')
+], ['sql', 'py']);
+
+D(19, 'Machine learning concepts for operations', `
+<p>You do not need to build models to be credible. You need to <b>frame the problem and judge results</b>.</p>
+<ul>
+<li><b>Classification</b> predicts a category (will this task have an error: yes/no). <b>Regression</b> predicts a number (next month's error rate).</li>
+<li><b>Train/test split:</b> train on one part of the data, measure on data the model never saw. Otherwise you only measure memorisation (<b>overfitting</b>).</li>
+<li><b>Confusion matrix:</b> TP (flagged and truly wrong), FP (flagged but fine), FN (missed errors), TN.</li>
+<li><b>Precision</b> = TP / (TP + FP): of what we flagged, how much was right. <b>Recall</b> = TP / (TP + FN): of all real errors, how many we caught. <b>Accuracy</b> misleads when errors are rare.</li>
+<li><b>Ops use case:</b> predict which tasks are risky, audit those more (risk-based sampling).</li>
+</ul>${PYNOTE}`, [
+  mcq('Predicting <i>next month\'s error rate</i> for a vendor is:', ['Classification', 'Regression', 'Clustering', 'Not machine learning'], 1, 'A continuous number as output means regression. A yes/no or category is classification.'),
+  py("A model flagged tasks as errors (<code>predicted</code>) and we know the truth (<code>actual</code>); 1 = error. Both lists are defined. Set <code>result = {'precision': ..., 'recall': ...}</code> (decimals, e.g. 0.75).", "a = np.array(actual)\np = np.array(predicted)\ntp = int(((a == 1) & (p == 1)).sum())\nfp = int(((a == 0) & (p == 1)).sum())\nfn = int(((a == 1) & (p == 0)).sum())\nresult = {'precision': tp / (tp + fp), 'recall': tp / (tp + fn)}", { setup: "actual    = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0]\npredicted = [1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0]", hint: 'Count TP, FP, FN first. precision = TP/(TP+FP), recall = TP/(TP+FN).' }),
+  mcq('95% of tasks are error-free. A model that always predicts "no error" has 95% accuracy. What is wrong with it?', ['Nothing, 95% is excellent', 'It catches 0% of the real errors (recall = 0)', 'It uses too much data', 'Accuracy is always wrong'], 1, 'With rare errors, accuracy hides failure. Look at recall and precision for the error class.'),
+  mcq('Training accuracy is 99% but test accuracy is 70%. This most likely means:', ['The model is overfitting', 'The model is perfect', 'The test data is too clean', 'The model needs more features always'], 0, 'A big gap between train and test performance is the classic sign of overfitting.'),
+  rub('In 3 sentences, explain how machine learning could <b>reduce audit cost</b> for a map data vendor operation, without promising too much.', ['Describes training on past audit results (labels)', 'Names plausible inputs (operator tenure, task complexity, handling time)', 'Explains scoring risk and auditing high-risk work more (risk-based sampling)', 'Mentions measuring with test data, precision and recall, or keeping human review'])
+], ['sql', 'py']);
+
+D(20, 'Mock test: Python for operations', `
+<p><b>Timed practice: 60 minutes.</b> Four tasks like the ones that come up in interviews with a data or program focus. Write them yourself and only then compare with what an AI tool would suggest.</p>${PYNOTE}`, [
+  py("Write <code>build_kpi_report(d)</code> returning 5 columns in order: <code>vendor, total_tasks, total_errors, error_rate_pct, cost_per_task</code>. error_rate_pct = total errors / total audited * 100 (2 decimals). cost_per_task = total cost / total tasks (2 decimals). One row per vendor. The checker calls <code>build_kpi_report(df)</code>.", "def build_kpi_report(d):\n    g = d.groupby('vendor').agg(total_tasks=('tasks_delivered', 'sum'), total_errors=('errors_found', 'sum'), audited=('tasks_audited', 'sum'), cost=('cost_inr', 'sum')).reset_index()\n    g['error_rate_pct'] = (100 * g['total_errors'] / g['audited']).round(2)\n    g['cost_per_task'] = (g['cost'] / g['total_tasks']).round(2)\n    return g[['vendor', 'total_tasks', 'total_errors', 'error_rate_pct', 'cost_per_task']]\nresult = build_kpi_report(df)", { post: "result = build_kpi_report(df)", starter: "def build_kpi_report(d):\n    pass\n" }),
+  py("<code>result</code> = vendor-months whose error rate worsened by more than 2 points vs the same vendor's previous month. Columns: <code>vendor, month, change</code>.", "d = df.sort_values(['vendor', 'month']).copy()\nd['err_pct'] = 100 * d['errors_found'] / d['tasks_audited']\nd['change'] = d.groupby('vendor')['err_pct'].diff()\nresult = d[d['change'] > 2][['vendor', 'month', 'change']]", { hint: 'Sort by vendor and month, then groupby("vendor") followed by .diff().' }),
+  py("Join <code>df</code> to <code>vendors</code>. <code>result</code> = per <code>vendor_name</code>, the number of months where error rate exceeded that vendor's <code>sla_error_pct</code>, as columns <code>vendor_name, breaches</code> (only vendors with at least 1 breach).", "m = df.merge(vendors, on='vendor')\nm['err_pct'] = 100 * m['errors_found'] / m['tasks_audited']\nb = m[m['err_pct'] > m['sla_error_pct']]\nresult = b.groupby('vendor_name').size().reset_index(name='breaches')"),
+  py("Using <code>defects</code>, build a table of counts with <code>category</code> as rows and <code>severity</code> as columns. Set <code>result</code> to it.", "result = pd.crosstab(defects['category'], defects['severity'])", { hint: 'pandas has a one-line function for counting combinations.' })
+], ['sql', 'py']);
+
+D(21, 'Review: debug Python and explain your work', `
+<p>Fix three typical pandas errors, then practise the most valuable skill: explaining your code to a non-technical person in 30 seconds.</p>${PYNOTE}`, [
+  py("This should return only the row for vendor A in 2026-10 but raises an error. Fix it.", "result = df[(df['month'] == '2026-10') & (df['vendor'] == 'A')]", { starter: "result = df[df['month'] == '2026-10' and df['vendor'] == 'A']" }),
+  py("This should give the average error rate per vendor but <code>result</code> ends up as a method, not numbers. Fix it.", "df['err_pct'] = df.errors_found / df.tasks_audited * 100\nresult = df.groupby('vendor')['err_pct'].mean()", { starter: "df['err_pct'] = df.errors_found / df.tasks_audited * 100\nresult = df.groupby('vendor')['err_pct'].mean" }),
+  py("This should give columns <code>vendor</code> and <code>err_pct</code> for the first 3 rows but raises a KeyError. Fix it.", "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nresult = df[['vendor', 'err_pct']].head(3)", { ordered: true, starter: "df['err_pct'] = 100 * df['errors'] / df['tasks_audited']\nresult = df[['vendor', 'err_pct']].head(3)" }),
+  rub('Explain your Day 20 <code>build_kpi_report</code> to a director in about 5 sentences (30 seconds), with no jargon.', ['States the input (vendor KPI data) and the output (a report per vendor)', 'Names the measures calculated (error rate, cost per task)', 'Says what decision it supports (who is above target, where cost is high)', 'Says it saves time or is repeatable (run each month instead of manual work)', 'Uses no unexplained technical terms'])
+], ['sql', 'py']);
+
+/* ===== days_bi.js : Days 22-31 (Power BI and Tableau) ===== */
+const BINOTE = '<p class="note"><b>Practical days:</b> download the three CSVs with the <b>Download CSVs</b> button just below the lesson (they are the same <code>vendor_kpi</code>, <code>defects</code>, <code>vendors</code> data as before). Build in the tool, then type the number you see. The number proves you built it correctly.</p>';
+
+D(22, 'Power BI: load, model and first visuals', `
+<p><b>Power BI Desktop</b> is free for Windows (Microsoft Store). Its three views: <b>Report</b> (visuals), <b>Table</b> (data) and <b>Model</b> (relationships). The workflow is always: <b>Get data, clean in Power Query, model, then visualise.</b></p>
+<ul>
+<li><b>Get data &gt; Text/CSV</b>, choose a file, click <b>Transform Data</b> to open Power Query, where you fix types, remove duplicates and rename columns. Then <b>Close &amp; Apply</b>.</li>
+<li>In <b>Model view</b> drag <code>vendors[vendor]</code> onto <code>vendor_kpi[vendor]</code> and <code>defects[vendor]</code>. The vendors table is the <b>one</b> side (dimension), the others are the <b>many</b> side (facts).</li>
+<li>Drop a <b>Card</b> visual for a single number, a <b>Clustered column chart</b> for comparisons, and a <b>Line chart</b> for trends.</li>
+</ul>
+<p>No Windows laptop? Use <b>Power BI Service</b> in a browser (free trial work account) or do the Tableau days first (Tableau Public works on Mac and Windows).</p>${BINOTE}`, [
+  mcq('Where do you clean and reshape data <b>before</b> it is loaded?', ['Report view', 'Power Query Editor (Transform data)', 'Model view', 'A DAX measure'], 1, 'Power Query is the ETL step: change types, remove duplicates, split columns, then load.'),
+  mcq('Which view do you use to create relationships between tables?', ['Report view', 'Table view', 'Model view', 'Data view only after publishing'], 2, 'Model view shows tables as boxes and lets you drag a column from one to the other.'),
+  mcq('Between <code>vendors</code> (one row per vendor) and <code>vendor_kpi</code> (many rows per vendor), the relationship is:', ['One to many (vendors on the one side)', 'Many to many', 'One to one', 'Many to one with vendor_kpi on the one side'], 0, 'Each vendor appears once in vendors and many times in the KPI table.'),
+  num('Load <code>vendor_kpi.csv</code> and add a <b>Card</b> with the sum of <code>tasks_delivered</code>. Type the number shown.', 119400, { tol: 0.5, hint: 'Make sure the field is set to Sum (not Count or Average).' }),
+  num('Add a <b>clustered column chart</b> with <code>month</code> on the axis and the sum of <code>errors_found</code> as values. What is the value for <b>2026-10</b>?', 185, { tol: 0.5 })
+], ['bi']);
+
+D(23, 'DAX measures: SUM and DIVIDE', `
+<p><b>DAX</b> is the formula language of Power BI. You create <b>measures</b> (<i>Modeling &gt; New measure</i>) that calculate in the context of whatever is filtered on the page.</p>
+${c("Total Errors = SUM ( vendor_kpi[errors_found] )\nTotal Audited = SUM ( vendor_kpi[tasks_audited] )\nError Rate % = DIVIDE ( [Total Errors], [Total Audited] ) * 100")}
+<ul>
+<li>A <b>measure</b> recalculates for each cell, slicer and filter. A <b>calculated column</b> is computed once per row and stored. Aggregates (rates, totals) belong in measures.</li>
+<li><b>DIVIDE</b> returns blank on divide-by-zero instead of an error.</li>
+<li>Rate of sums (total errors / total audited) is the correct overall rate. Averaging each month's rate is not.</li>
+</ul>${BINOTE}`, [
+  pat('Write a measure named <code>Total Errors</code> that sums the <code>errors_found</code> column of <code>vendor_kpi</code>.', [
+    { re: 'Total\\s+Errors\\s*=', label: 'measure named Total Errors =' }, { re: 'SUM\\s*\\(\\s*vendor_kpi\\s*\\[\\s*errors_found\\s*\\]\\s*\\)', label: 'SUM ( vendor_kpi[errors_found] )' }
+  ], { model: 'Total Errors = SUM ( vendor_kpi[errors_found] )' }),
+  pat('Write a measure <code>Error Rate %</code> = total errors divided by total audited tasks, times 100, using the safe divide function.', [
+    { re: 'Error\\s+Rate\\s*%?\\s*=', label: 'measure named Error Rate % =' }, { re: 'DIVIDE\\s*\\(', label: 'DIVIDE ( )' },
+    { re: 'errors_found|\\[\\s*Total\\s+Errors\\s*\\]', label: 'errors (column or [Total Errors])' }, { re: 'tasks_audited|\\[\\s*Total\\s+Audited\\s*\\]', label: 'audited tasks (column or [Total Audited])' }, { re: '\\*\\s*100|100\\s*\\*', label: '* 100 to make it a percentage' }
+  ], { model: 'Error Rate % = DIVIDE ( SUM ( vendor_kpi[errors_found] ), SUM ( vendor_kpi[tasks_audited] ) ) * 100' }),
+  num('Build the <code>Error Rate %</code> measure and show it in a Card with no filters. Type the value (2 decimals).', 5.10, { tol: 0.02, hint: 'Total errors / total audited across all rows. About 5%.' }),
+  mcq('Why use <code>DIVIDE(a, b)</code> instead of <code>a / b</code>?', ['It is faster', 'It handles divide-by-zero gracefully', 'It rounds the answer', 'It works only in measures'], 1, 'DIVIDE returns blank (or a chosen alternate result) instead of an error when the denominator is 0.'),
+  mcq('For a company-wide error rate that must respond to slicers, you should use a:', ['Calculated column', 'Measure', 'Static text box', 'Power Query step'], 1, 'Measures are evaluated in the current filter context, so they update with slicers and visuals.')
+], ['bi']);
+
+D(24, 'DAX: CALCULATE and filter context', `
+<p><b>CALCULATE</b> is the most important DAX function: it evaluates an expression after <b>changing the filters</b>.</p>
+${c('High Defects =\nCALCULATE (\n    COUNTROWS ( defects ),\n    defects[severity] = "High"\n)')}
+<ul>
+<li><b>Filter context</b> = the filters currently applied by slicers, rows, columns and relationships. Every cell has its own.</li>
+<li>Filters flow from the <b>one</b> side to the <b>many</b> side: choosing a vendor in a <code>vendors</code> slicer filters <code>vendor_kpi</code> and <code>defects</code>.</li>
+<li><code>COUNTROWS(table)</code> counts rows. CALCULATE can add or override a filter on a column.</li>
+</ul>${BINOTE}`, [
+  pat('Write a measure <code>High Defects</code> that counts rows in <code>defects</code> where <code>severity</code> is "High", using CALCULATE.', [
+    { re: 'High\\s+Defects\\s*=', label: 'measure named High Defects =' }, { re: 'CALCULATE\\s*\\(', label: 'CALCULATE ( )' },
+    { re: 'COUNTROWS\\s*\\(\\s*defects\\s*\\)', label: 'COUNTROWS ( defects )' }, { re: 'defects\\s*\\[\\s*severity\\s*\\]\\s*=\\s*"High"', label: 'defects[severity] = "High"' }
+  ], { model: 'High Defects = CALCULATE ( COUNTROWS ( defects ), defects[severity] = "High" )' }),
+  num('Show <code>High Defects</code> in a Card with no filters. Type the value.', 6, { tol: 0.1 }),
+  num('Add a slicer on <code>vendors[vendor_name]</code>, select <b>Beta Maps</b>, and read your <code>Error Rate %</code> card (2 decimals).', 5.71, { tol: 0.02, hint: 'This only works if the vendors to vendor_kpi relationship exists.' }),
+  mcq('What does CALCULATE do?', ['Sorts a table', 'Evaluates an expression in a modified filter context', 'Creates a new relationship', 'Refreshes the data'], 1, 'It re-evaluates its first argument with the filters you give it, which is the foundation of most advanced DAX.'),
+  mcq('You select a vendor in a slicer built from <code>vendors</code>. Which table is filtered?', ['Only vendors', 'vendor_kpi and defects, through the relationships', 'No other table', 'Only the visual that holds the slicer'], 1, 'Filters propagate from the one side (vendors) to the many side (fact tables).')
+], ['bi']);
+
+D(25, 'Dashboard design and storytelling', `
+<p>A dashboard is not a collection of charts. It answers <b>one decision</b>: "Which vendor needs attention this month, and why?"</p>
+<ul>
+<li><b>Top row:</b> 3 to 5 KPI cards (error rate, cost per task, SLA breaches), each with a target or prior-month comparison.</li>
+<li><b>Middle:</b> a trend (line) and a comparison (bar) so the reader sees direction and ranking.</li>
+<li><b>Bottom:</b> a detail table or matrix for drilling in.</li>
+<li><b>Colour with meaning:</b> red/amber/green only for status. <b>Conditional formatting</b> (Format &gt; Cell elements) colours cells by rule.</li>
+<li><b>Import</b> mode copies the data into the model (fast). <b>DirectQuery</b> queries the source live (fresher, slower, more limits).</li>
+</ul>${BINOTE}`, [
+  mcq('You need to show how the error rate moved month by month for three vendors. Best choice?', ['Pie chart', 'Line chart with one line per vendor', '3D bar chart', 'Table only'], 1, 'Trends over time are clearest in lines. Colours should identify the vendors.'),
+  mcq('How should red, amber and green be used on a dashboard?', ['As decoration', 'Only to show status against a target', 'For every chart series', 'Never'], 1, 'Reserved colours with a clear rule are read instantly. Decorative use dilutes the signal.'),
+  num('Build a <b>matrix</b> with <code>vendor_name</code> as rows, <code>month</code> as columns and <code>Error Rate %</code> as values. What is the value for <b>Beta Maps in 2026-08</b>? (1 decimal)', 6.0, { tol: 0.05 }),
+  mcq('Which mode loads a copy of the data into the Power BI model for fast interaction?', ['DirectQuery', 'Import', 'Live connection only', 'Composite is the only one'], 1, 'Import stores a compressed copy in the model. DirectQuery leaves the data at the source.'),
+  rub('Describe the one-page <b>monthly vendor review dashboard</b> you would build: the decision it supports, KPI cards, charts, filters and who uses it.', ['States the decision or question it answers', 'Lists 3 to 5 KPIs (error rate, cost per task, SLA breaches, throughput)', 'Includes a trend visual and a comparison visual', 'Mentions slicers (month, vendor) and drill-down detail', 'Mentions the audience (director, vendor lead) and refresh frequency'])
+], ['bi']);
+
+D(26, 'Power BI project: vendor scorecard', `
+<p>Today you finish a portfolio-ready <b>Vendor Scorecard</b> page and prove the numbers. Use only the sample data, never real client data, so you can show it publicly.</p>
+<ul>
+<li>Create measures: <code>Total Tasks</code>, <code>Total Cost</code>, <code>Cost per Task = DIVIDE([Total Cost],[Total Tasks])</code>, <code>Error Rate %</code>.</li>
+<li>For SLA breaches, add a <b>calculated column</b> in <code>vendor_kpi</code>: <code>Breach = IF ( DIVIDE ( vendor_kpi[errors_found], vendor_kpi[tasks_audited] ) * 100 &gt; RELATED ( vendors[sla_error_pct] ), 1, 0 )</code>, then a measure that sums it.</li>
+<li>Save as <code>vendor_scorecard.pbix</code>, export a PDF or screenshots of the page.</li>
+</ul>${BINOTE}`, [
+  num('What is the overall <code>Cost per Task</code> (total cost / total tasks across all vendors and months, 2 decimals)?', 175.71, { tol: 0.02, hint: 'Sum of cost divided by sum of tasks, not an average of monthly figures.' }),
+  num('How many vendor-months <b>breach their vendor SLA</b> (error rate above <code>sla_error_pct</code>)?', 6, { tol: 0.1, hint: 'You need the RELATED function to bring the SLA from vendors into vendor_kpi.' }),
+  mcq('You want to share the scorecard in a portfolio without exposing company data. Best approach?', ['Publish the real report publicly', 'Build it from sample or anonymised data and share screenshots or a PDF', 'Share your company login', 'Do not share anything'], 1, 'Never publish client or employer data. Synthetic or anonymised data shows the same skills safely.'),
+  rub('Write a 4 to 6 sentence <b>project description</b> for your resume or GitHub README for this scorecard (problem, data, what you built, result).', ['States the business problem (vendor quality and cost review)', 'Names the data and model (3 tables, relationships)', 'Mentions DAX measures and a visual or two', 'Gives a concrete finding (for example which vendor breaches SLA most)', 'States that sample or anonymised data was used'])
+], ['bi']);
+
+D(27, 'Tableau Public: connect and build charts', `
+<p><b>Tableau Public</b> is free (Windows and Mac). Download it from public.tableau.com. <b>Important:</b> workbooks you save to Tableau Public are <b>public</b>, so use only sample data.</p>
+<ul>
+<li><b>Connect &gt; Text file</b> and open the CSV. Drag related files to join them (vendors to vendor_kpi on <code>vendor</code>).</li>
+<li><b>Dimensions</b> (blue) are categories: vendor, month. <b>Measures</b> (green) are numbers you aggregate: errors_found, tasks_delivered.</li>
+<li>Build by dragging fields to <b>Columns</b> and <b>Rows</b>. The <b>Marks</b> card controls Colour, Size, Label and Tooltip.</li>
+<li>"Show Me" suggests charts, but choose deliberately: line for trend, bar for comparison.</li>
+</ul>${BINOTE}`, [
+  mcq('In Tableau, which statement is correct?', ['Dimensions are numbers you sum, measures are categories', 'Dimensions are categories, measures are numbers you aggregate', 'Both are always numeric', 'They are the same thing'], 1, 'Dimensions slice the data (vendor, month). Measures are aggregated (sum, average).'),
+  mcq('You save a workbook to Tableau Public with real company data. What is the problem?', ['Nothing', 'Anyone on the internet can open it', 'It becomes read-only', 'It deletes the source file'], 1, 'Tableau Public workbooks are visible to everyone. Use sample or anonymised data only.'),
+  mcq('Which Tableau card controls colour, size, label and tooltip of what is drawn?', ['Filters shelf', 'Marks card', 'Pages shelf', 'Data pane'], 1, 'The Marks card is where you encode extra fields visually.'),
+  num('Build a bar chart: <code>vendor</code> on one axis and <b>SUM(tasks_delivered)</b> on the other. What is the value for <b>vendor C</b>?', 29700, { tol: 0.5 }),
+  num('Build a line chart of <b>SUM(errors_found)</b> by month. What is the value for <b>2026-10</b>?', 185, { tol: 0.5 })
+], ['bi']);
+
+D(28, 'Tableau calculated fields', `
+<p>Calculated fields (<i>Analysis &gt; Create Calculated Field</i>) are Tableau's formulas.</p>
+${c('// Error rate (aggregate calculation)\nSUM([errors_found]) / SUM([tasks_audited])\n\n// RAG status\nIF [Error Rate] * 100 > 5 THEN "Red"\nELSEIF [Error Rate] * 100 >= 4 THEN "Amber"\nELSE "Green"\nEND')}
+<ul>
+<li><b>Aggregate</b> calc: <code>SUM(a)/SUM(b)</code> gives the correct overall rate for whatever vendor or month is in the view.</li>
+<li><b>Row-level</b> calc: <code>[a]/[b]</code> is computed per row; averaging it afterwards gives a different (often wrong) answer.</li>
+<li>Logic uses <code>IF ... THEN ... ELSEIF ... ELSE ... END</code> (note: <code>ELSEIF</code>, one word, and <code>END</code> is required).</li>
+</ul>${BINOTE}`, [
+  pat('Write the Tableau calculated field for the <b>error rate</b> as an aggregate: sum of errors divided by sum of audited tasks.', [
+    { re: 'SUM\\s*\\(\\s*\\[errors_found\\]\\s*\\)\\s*/\\s*SUM\\s*\\(\\s*\\[tasks_audited\\]\\s*\\)', label: 'SUM([errors_found]) / SUM([tasks_audited])' }
+  ], { model: 'SUM([errors_found]) / SUM([tasks_audited])' }),
+  pat('Write a calculated field that returns "Red", "Amber" or "Green" from a field <code>[Error Rate]</code> (a fraction, so 5% is 0.05): Red above 5%, Amber from 4% to 5%, else Green.', [
+    { re: '\\bIF\\b', label: 'IF' }, { re: '\\bTHEN\\b', label: 'THEN' }, { re: '\\bELSEIF\\b', label: 'ELSEIF' }, { re: '\\bELSE\\b', label: 'ELSE' }, { re: '\\bEND\\b', label: 'END' }, { re: '"Red"', label: '"Red"' }, { re: '"Amber"', label: '"Amber"' }, { re: '"Green"', label: '"Green"' }
+  ], { model: 'IF [Error Rate] > 0.05 THEN "Red"\nELSEIF [Error Rate] >= 0.04 THEN "Amber"\nELSE "Green"\nEND' }),
+  num('Put your Error Rate calc in a view filtered to <b>vendor A</b> (all months). Type the value as a percentage with 2 decimals (for example 4.51).', 4.51, { tol: 0.02 }),
+  mcq('Which gives the correct overall error rate in a view showing one vendor across several months?', ['AVG([errors_found]/[tasks_audited])', 'SUM([errors_found]) / SUM([tasks_audited])', 'MAX([errors_found])', 'COUNT([errors_found])'], 1, 'Rate of sums weights each month correctly. Averaging monthly rates treats a small month the same as a large one.')
+], ['bi']);
+
+D(29, 'Level of Detail (LOD) and parameters', `
+<p>A <b>LOD expression</b> calculates at a level you choose, regardless of what is in the view.</p>
+${c('{ FIXED [vendor] : SUM([errors_found]) }      // total errors per vendor, always\n{ INCLUDE [month] : AVG([err_pct]) }       // add a dimension to the calculation\n{ EXCLUDE [month] : SUM([cost_inr]) }      // remove a dimension')}
+<ul>
+<li><b>FIXED</b> ignores the view's dimensions (except filters in the context). Typical use: "vendor total" next to monthly rows to compute a share.</li>
+<li>A <b>parameter</b> is a user-controlled value (for example an SLA threshold) you can use inside calculations and show as a slider.</li>
+</ul>${BINOTE}`, [
+  pat('Write a FIXED LOD expression that gives <b>total errors per vendor</b> (sum of <code>errors_found</code> at the <code>vendor</code> level).', [
+    { re: '\\{\\s*FIXED\\s*\\[vendor\\]\\s*:\\s*SUM\\s*\\(\\s*\\[errors_found\\]\\s*\\)\\s*\\}', label: '{ FIXED [vendor] : SUM([errors_found]) }' }
+  ], { model: '{ FIXED [vendor] : SUM([errors_found]) }' }),
+  num('Use that LOD in a table. What is the total errors for <b>vendor A</b>?', 230, { tol: 0.5 }),
+  num('Create a parameter <code>SLA %</code> set to <b>5</b>. Count the vendor-months (rows) where the row-level error rate (errors / audited * 100) is <b>above</b> the parameter.', 5, { tol: 0.1, hint: 'Create a row-level calculation, compare it with the parameter, then count the TRUE rows.' }),
+  mcq('What does FIXED do in a LOD expression?', ['Locks the chart size', 'Calculates at the named dimension level regardless of the view', 'Fixes missing data', 'Pins a filter to a dashboard'], 1, 'FIXED computes at exactly the level you name, independent of the other dimensions in the view.'),
+  mcq('A parameter in Tableau is best described as:', ['A column in the data', 'A user-controlled value used in calculations and filters', 'A type of chart', 'A database'], 1, 'Parameters let users change a value (threshold, metric, date) without editing the workbook.')
+], ['bi']);
+
+D(30, 'Tableau dashboards and actions', `
+<p>A Tableau <b>dashboard</b> arranges several sheets on one canvas and adds interaction.</p>
+<ul>
+<li><b>Layout:</b> use horizontal and vertical <b>containers</b>, set the dashboard to a fixed size or automatic, and check the phone layout.</li>
+<li><b>Actions</b> (Dashboard &gt; Actions): <i>Filter</i> (click a vendor and other charts filter), <i>Highlight</i>, <i>Go to URL</i>.</li>
+<li><b>Bullet chart</b> compares an actual value to a target, ideal for KPI versus SLA.</li>
+<li><b>Colour</b> only for meaning, <b>sort</b> bars, and keep text readable (no more than 2 fonts).</li>
+</ul>${BINOTE}`, [
+  mcq('A dashboard <b>filter action</b> lets a user:', ['Edit the data source', 'Click a mark on one sheet to filter the other sheets', 'Export to PDF only', 'Delete a sheet'], 1, 'Filter actions connect sheets so selecting a vendor filters everything else.'),
+  mcq('Which chart best compares actual error rate to an SLA target for several vendors?', ['Bullet chart', 'Pie chart', 'Word cloud', 'Map'], 0, 'A bullet chart shows the actual value as a bar against a target marker.'),
+  num('Build a highlight table of <code>vendor_name</code> by <code>month</code> showing error rate %. What is <b>Gamma Data in 2026-10</b>? (1 decimal)', 8.0, { tol: 0.05 }),
+  rub('Critique a dashboard (your own or any public one on Tableau Public). Write 5 to 7 sentences: what works, what confuses, and 2 specific improvements.', ['Names the audience and decision the dashboard serves', 'Comments on layout and visual hierarchy', 'Comments on chart choice or colour use', 'Gives at least 2 concrete improvements', 'Is specific (names charts or elements), not generic'])
+], ['bi']);
+
+D(31, 'Tableau project: publish and describe it', `
+<p>Final BI day. Build a one-page <b>Vendor Quality Dashboard</b> in Tableau Public from the sample data, save it to your profile and write a short description.</p>
+<ul>
+<li>Include: KPI numbers, a trend, a vendor comparison, a <b>Pareto</b> of defects by category (bars plus a cumulative % line), a filter action.</li>
+<li><b>Pareto in Tableau:</b> bars = count of defects by category sorted descending; line = running total % (Quick table calculation &gt; Running total, then percent of total).</li>
+<li>Publish: <i>File &gt; Save to Tableau Public</i>. Copy the link for your resume and LinkedIn.</li>
+</ul>${BINOTE}`, [
+  num('From your Pareto, what is the <b>cumulative % after the top two categories</b> of defects (1 decimal)?', 75.0, { tol: 0.1 }),
+  num('What is the <b>cost per task for vendor B in 2026-10</b> (2 decimals)?', 151.96, { tol: 0.02 }),
+  mcq('You want recruiters to see your Tableau work. Best option?', ['Email the .twbx to everyone', 'Save to Tableau Public (sample data) and share the profile link', 'Publish company data to Tableau Public', 'Screenshot only, never link'], 1, 'A public profile link with sample data shows skills at no risk to your employer.'),
+  rub('Write the <b>dashboard description</b> for your profile or resume (5 to 6 sentences): purpose, data, what it shows, and one insight.', ['States the purpose (vendor quality review)', 'Names the data and tools (sample vendor data, Tableau Public)', 'Lists features (KPIs, trend, Pareto, filter action)', 'Gives one concrete insight from the data', 'Notes the data is sample or anonymised'])
+], ['bi']);
+
+/* ===== days_end.js : Days 32-40 (Six Sigma, GenAI ops, Git, interviews) ===== */
+
+D(32, 'Six Sigma vocabulary: say what you already do', `
+<p>You already do this work. Today you attach the standard names so interviewers recognise it instantly.</p>
+<ul>
+<li><b>DMAIC:</b> Define, Measure, Analyze, Improve, Control. The standard improvement project cycle.</li>
+<li><b>SIPOC:</b> Suppliers, Inputs, Process, Outputs, Customers. A one-page map of a process.</li>
+<li><b>CTQ:</b> Critical to Quality, what the customer actually cares about (for maps: geometry accuracy, correct restrictions).</li>
+<li><b>Pareto (80/20):</b> a few causes create most defects. Fix the vital few first.</li>
+<li><b>Fishbone (Ishikawa):</b> root-cause brainstorm by category (people, process, tools, guidelines, input data, environment). <b>5 Whys</b> drills one cause down.</li>
+<li><b>Common cause vs special cause:</b> normal random variation vs a real change that deserves investigation. A <b>control chart</b> separates them.</li>
+<li><b>DPMO, sigma level:</b> defects per million opportunities, translated into a sigma score (higher is better).</li>
+<li><b>Control phase:</b> make the fix stick: SOP update, monitoring dashboard, owner, review cadence.</li>
+</ul>`, [
+  mcq('What is the correct order of DMAIC?', ['Define, Measure, Analyze, Improve, Control', 'Design, Make, Assess, Implement, Close', 'Define, Monitor, Act, Improve, Check', 'Measure, Define, Improve, Analyze, Control'], 0, 'Define the problem, Measure the baseline, Analyze causes, Improve, Control to sustain.'),
+  mcq('What is a CTQ?', ['A cost target', 'A characteristic the customer considers essential to quality', 'A type of control chart', 'A vendor KPI penalty'], 1, 'CTQ translates the customer need into something measurable, such as geometry within a tolerance.'),
+  mcq('Which tool shows that 2 of 3 defect categories cause 75% of defects?', ['Pareto chart', 'SIPOC', 'Fishbone', 'Gantt chart'], 0, 'A Pareto chart ranks causes and shows the cumulative share, so the vital few stand out.'),
+  mcq('Vendor error rate was 5, 4, 3, then 6%. Before declaring October a real change you should:', ['Penalise the vendor immediately', 'Investigate with root cause analysis and more data on a control chart', 'Ignore it', 'Change the SLA'], 1, 'Four points are too few to call. Investigate causes and check whether it is common-cause variation or a special cause.'),
+  mcq('Which phase of DMAIC prevents the problem from coming back?', ['Define', 'Analyze', 'Improve', 'Control'], 3, 'Control embeds the fix: SOP, monitoring, owners and review.')
+], ['six']);
+
+D(33, 'DPMO, sigma level and Pareto numbers', `
+<p><b>DPMO</b> = defects / (units x opportunities per unit) x 1,000,000.</p>
+<p><b>Sigma level</b> (short-term, with the usual 1.5 shift) = <code>NORM.S.INV(1 - DPMO/1,000,000) + 1.5</code>. In Excel use that formula. Useful anchors: 66,807 DPMO is 3.0 sigma, 6,210 is 4.0, 233 is 5.0, 3.4 is 6.0.</p>
+<ul>
+<li>An <b>opportunity</b> is a place a defect could occur. If a task can be wrong in 3 independent ways, opportunities per unit = 3.</li>
+<li>Quote your assumption: "assuming one opportunity per audited task".</li>
+</ul>${PYNOTE}`, [
+  num('Vendor A, 2026-10: 81 errors in 1,350 audited tasks, one opportunity per task. What is the <b>DPMO</b>?', 60000, { tol: 50 }),
+  num('Vendor B, 2026-10: 40 errors in 1,000 audited tasks, one opportunity per task. DPMO?', 40000, { tol: 50 }),
+  num('What is the <b>sigma level</b> (with 1.5 shift, 2 decimals) for 40,000 DPMO?', 3.25, { tol: 0.04, hint: 'NORM.S.INV(1 - 0.04) is about 1.75. Add 1.5.' }),
+  num('Vendor C, 2026-10: 64 errors in 800 audited tasks, but each task has <b>3 opportunities</b> for error. DPMO (round to whole number)?', 26667, { tol: 100 }),
+  py("Build the <b>Pareto table</b> from <code>defects</code>: columns <code>category, count, cum_pct</code>, sorted by count descending, where cum_pct is the cumulative % of all defects (1 decimal).", "g = defects.groupby('category').size().sort_values(ascending=False).reset_index(name='count')\ng['cum_pct'] = (100 * g['count'].cumsum() / g['count'].sum()).round(1)\nresult = g", { ordered: true, hint: 'groupby(...).size(), sort, cumsum().' })
+], ['six']);
+
+D(34, 'GenAI for operations: classify, evaluate, control', `
+<p>GenAI is useful where the input is <b>messy text</b> and a human currently reads it: audit comments, vendor feedback, defect descriptions, ticket summaries. The skill that gets you hired is not "I used ChatGPT", it is <b>"I measured it, controlled it and showed the saving"</b>.</p>
+<ul>
+<li><b>Pattern:</b> labeled examples (gold set) &rarr; prompt &rarr; run on the gold set &rarr; measure accuracy &rarr; fix prompt &rarr; pilot with human review.</li>
+<li><b>Good prompts</b> define the categories and severity rules, demand a fixed output format (JSON) and allow "Unsure".</li>
+<li><b>Risks:</b> confident wrong answers, inconsistent output, confidential data leaving the company, bias.</li>
+<li><b>Rule of thumb:</b> deterministic rule? use rules. Numeric prediction from history? use ML. Unstructured text? consider an LLM. High-severity decisions keep a human.</li>
+</ul>${PYNOTE}`, [
+  py("An LLM labelled 10 audit comments (<code>pred</code>) and you labelled them (<code>gold</code>); both lists are defined. Set <code>result = {'accuracy': ..., 'mismatches': ...}</code> (accuracy as decimal, mismatches as a whole number).", "mism = sum(1 for g, p in zip(gold, pred) if g != p)\nresult = {'accuracy': 1 - mism / len(gold), 'mismatches': mism}", { setup: "gold = ['Geometry','Attribute','Attribute','Topology','Attribute','Topology','Geometry','Attribute','Topology','Attribute']\npred = ['Geometry','Attribute','Attribute','Topology','Attribute','Geometry','Geometry','Attribute','Attribute','Attribute']" }),
+  pat('Write a classification <b>prompt</b> for audit comments. It must define the categories (Geometry, Attribute, Topology), define severity levels (High, Low at least), require JSON output and allow an "Unsure" answer.', [
+    { re: 'Geometry', label: 'category Geometry' }, { re: 'Attribute', label: 'category Attribute' }, { re: 'Topology', label: 'category Topology' },
+    { re: 'severity', label: 'severity' }, { re: 'High', label: 'High severity defined' }, { re: 'Low', label: 'Low severity defined' }, { re: 'JSON', label: 'JSON output format' }, { re: 'unsure', label: 'an "Unsure" option' }
+  ], { model: 'You are a map quality auditor. Classify each audit comment.\nCategories: Geometry, Attribute, Topology.\nSeverity: High (breaks routing or safety), Medium, Low (cosmetic).\nReturn JSON only: {"id":..., "category":..., "severity":...}.\nIf unsure, return category "Unsure".' }),
+  mcq('Which is the best control against confident but wrong LLM labels?', ['Trust the model if it sounds sure', 'Allow an "Unsure" output, audit a sample, and keep human review on High severity', 'Use a longer prompt only', 'Run it twice'], 1, 'Controls combine uncertainty handling, sampling checks and human review on risky decisions.'),
+  mcq('You want to test an LLM tool on real audit comments from your employer. What should you do first?', ['Paste them into a public chatbot', 'Check company policy and use only an approved tool or anonymised text', 'Email them to yourself', 'Upload them to GitHub'], 1, 'Client or employer data must never go to unapproved tools. Use approved platforms or synthetic examples.'),
+  num('5,000 comments a month take 2 minutes each by hand. The tool handles <b>80%</b>. How many <b>hours per month</b> does that save (1 decimal), before review time?', 133.3, { tol: 0.5 })
+], ['ai']);
+
+D(35, 'GenAI project: choose the right tool and write it up', `
+<p>Build the small project from the plan: a classifier for audit comments tested on a gold set you write yourself (10 to 30 examples). Today you decide <b>when</b> GenAI is the right tool and write the project up.</p>
+<ul>
+<li><b>Hold-out set:</b> do not tune your prompt on the same examples you use to report accuracy.</li>
+<li><b>Report:</b> accuracy, which categories fail, what you changed, the controls you added, the estimated time saved.</li>
+<li><b>Be honest:</b> a prototype on 20 examples is a prototype. Say so, and say what would be needed for production.</li>
+</ul>`, [
+  mcq('Speed limit values must be between 5 and 120 km/h. What is the best tool to check this?', ['An LLM prompt', 'A simple rule (SQL or Python check)', 'A neural network', 'A manual review of every row'], 1, 'Deterministic conditions should be rules: cheaper, exact and explainable.'),
+  mcq('Why keep a hold-out set of examples you never use while tuning the prompt?', ['It makes the model faster', 'To measure performance on unseen cases and avoid fooling yourself', 'LLMs require it', 'To save cost'], 1, 'Tuning on the same cases you report on overstates accuracy.'),
+  mcq('Which tasks should keep a human in the loop?', ['All formatting', 'High-severity or irreversible decisions', 'Spell checking', 'Sorting files'], 1, 'Where mistakes are costly or hard to reverse, a person approves or reviews.'),
+  rub('Write the <b>project summary</b> for your GenAI classifier (6 to 8 sentences): problem, data, approach, accuracy result, controls, estimated benefit, limits.', ['States the business problem and who benefits', 'Describes the gold set and how it was labelled', 'Reports an accuracy number and where it failed', 'Describes controls (Unsure option, human review, sampling, data safety)', 'Estimates time or cost benefit with a stated assumption', 'States the limits (small sample, prototype only)'])
+], ['ai']);
+
+D(36, 'Git and GitHub: publish your work', `
+<p><b>Git</b> records versions of your files. <b>GitHub</b> hosts them online and, with <b>GitHub Pages</b>, serves a static site (like this trainer) at a public link. Employers do look at GitHub.</p>
+${c('git init\ngit add .\ngit commit -m "Add data career trainer"\ngit branch -M main\ngit remote add origin https://github.com/YOUR-NAME/data-career-trainer.git\ngit push -u origin main')}
+<ul>
+<li><b>Publish this trainer:</b> create a repository on GitHub, add this file as <code>index.html</code>, then <i>Settings &gt; Pages &gt; Deploy from branch &gt; main</i>. You get <code>https://YOUR-NAME.github.io/data-career-trainer/</code> to open on any device.</li>
+<li>Your <b>progress is saved per browser</b> (localStorage). Use the Backup and Restore buttons to move it between devices.</li>
+<li><b>.gitignore</b> lists files that must never be committed: confidential data, passwords, API keys.</li>
+<li>A repository for your portfolio: README.md (problem, data, result, screenshots), SQL files, notebooks, and the Power BI/Tableau screenshots.</li>
+</ul>`, [
+  pat('Write the <b>commands</b> to put a local folder on GitHub: initialise, stage everything, commit with a message, name the branch main, add the remote called origin, and push.', [
+    { re: 'git\\s+init', label: 'git init' }, { re: 'git\\s+add', label: 'git add' }, { re: 'git\\s+commit\\s+-m', label: 'git commit -m' }, { re: 'git\\s+branch\\s+-M\\s+main', label: 'git branch -M main' },
+    { re: 'git\\s+remote\\s+add\\s+origin', label: 'git remote add origin' }, { re: 'git\\s+push\\s+-u\\s+origin\\s+main', label: 'git push -u origin main' }
+  ], { model: 'git init\ngit add .\ngit commit -m "first commit"\ngit branch -M main\ngit remote add origin https://github.com/NAME/REPO.git\ngit push -u origin main' }),
+  mcq('Which should go in <code>.gitignore</code> or never be committed at all?', ['README.md', 'A file with client data or passwords', 'Your SQL scripts on sample data', 'Screenshots of sample dashboards'], 1, 'Secrets and confidential data must never reach a repository, even a private one by accident.'),
+  mcq('What is GitHub Pages used for?', ['Running Python in the cloud', 'Hosting a static website from a repository for free', 'Storing databases', 'Sending emails'], 1, 'Pages serves HTML/CSS/JS files from your repo at a public URL.'),
+  mcq('Your repository is public. Which content is safe to include?', ['Real employer KPI data', 'Sample data you generated and your own code', 'Screenshots of internal dashboards', 'Vendor contracts'], 1, 'Only content you own and may share: synthetic or anonymised data and your own work.'),
+  rub('Write the <b>README</b> intro for your portfolio repo (5 to 7 lines): what the repo contains, the tools, the data (sample), and how to run or view it.', ['States what the repository is for', 'Lists the tools (SQL, Python, Power BI, Tableau, GenAI)', 'States the data is sample or anonymised', 'Explains how to view or run it (links, files)', 'Is clear and short enough for a recruiter to skim'])
+], []);
+
+D(37, 'Interview practice: SQL, Python and data talk', `
+<p><b>Talk it out loud first, then write a summary.</b> Record yourself on your phone and play it back. For each answer: the idea in one sentence, a vendor example, and the result.</p>
+<p>After you submit, the checklist shows what a strong answer includes. Tick honestly: you pass with 70% or more.</p>`, [
+  rub('"How do you find the vendor with the worst error rate in the latest month, and rank them?" Explain the SQL approach in 5 or 6 sentences.', ['Computes error rate as errors divided by audited (rate of sums where needed)', 'Filters or isolates the latest month', 'Uses a window function (RANK) or ORDER BY to rank', 'Mentions integer division or NULL/zero audited as a pitfall', 'Explains the result in business terms'], { scnNote: true }),
+  rub('"Walk me through a Python script you wrote to automate a report." Describe inputs, steps, output and benefit in 5 or 6 sentences.', ['Names the input (file, table) and the output (report)', 'Describes 2 to 3 steps (clean, calculate, format/export)', 'Mentions how it is re-run (function, schedule, command)', 'States a measurable benefit (hours saved, fewer errors)', 'Is honest about what AI helped write and that you reviewed it'], { scnNote: true }),
+  rub('"Explain precision and recall to a manager using audit sampling as the example."', ['Defines precision (of flagged tasks, how many were real errors)', 'Defines recall (of all real errors, how many were caught)', 'Gives a numeric or concrete example', 'Explains the trade-off between them', 'Avoids jargon'], { scnNote: true }),
+  rub('"How would you make sure a metric on a dashboard is trustworthy?" Answer in 5 or 6 sentences.', ['Defines the metric precisely (numerator, denominator)', 'Reconciles with the source data or a known total', 'Checks for duplicates, missing values and outliers', 'Documents assumptions and refresh timing', 'Mentions review by a second person or a test'], { scnNote: true })
+], ['talk']);
+
+D(38, 'Interview practice: program and vendor management', `
+<p>This is where your 12 years win interviews. Use <b>STAR</b>: Situation, Task, Action, Result. Put numbers in the Result. Keep each answer to about 90 seconds.</p>`, [
+  rub('"Tell me about a time a vendor missed quality targets. What did you do?" (STAR)', ['Situation: states the context and the target missed, with numbers', 'Task: states your ownership clearly', 'Action: root cause analysis, vendor alignment, corrective plan', 'Result: before and after metrics and how it was sustained', 'Shows partnership with the vendor as well as accountability'], { scnNote: true }),
+  rub('"How do you review a vendor\'s monthly performance and cost?"', ['Names the KPIs (quality, throughput, SLA, cost per task)', 'Describes the cadence and data source', 'Mentions trends versus single-month changes', 'Describes actions (escalation, improvement plan, commercial levers)', 'Mentions cost and quality together'], { scnNote: true }),
+  rub('"You find a quality issue at 6 pm that the client will see tomorrow. What do you do?"', ['Assesses impact and severity quickly', 'Informs the right stakeholders early', 'Gets the vendor to contain and fix, with a deadline', 'Plans communication to the client with facts and next steps', 'Follows up with root cause and prevention'], { scnNote: true }),
+  rub('"Describe a process improvement you led using Six Sigma thinking." Use DMAIC in your answer.', ['Defines the problem and CTQ', 'Measures a baseline', 'Analyses causes (Pareto, fishbone, 5 Whys)', 'Describes the improvement and its measured result', 'Describes controls to sustain the gain'], { scnNote: true })
+], ['talk']);
+
+D(39, 'Resume, LinkedIn and your story', `
+<p>Today you finalise the documents recruiters read in 10 seconds. Use numbers, scale and outcomes. Keep your official title, add a descriptor.</p>
+<ul>
+<li><b>Headline:</b> "Manager, Program and Vendor Operations (Navigation GIS) | 12+ years | Six Sigma GB | SQL, Python, Power BI/Tableau, GenAI".</li>
+<li><b>Bullet formula:</b> action + scale + result (for example "Governed 3 vendors and 100+ FTE, cutting error rate from X% to Y% in Z months").</li>
+<li><b>Links:</b> GitHub profile, Tableau Public profile, and a short portfolio list.</li>
+</ul>`, [
+  rub('Write your <b>3-line professional summary</b> for the top of your resume.', ['States years of experience and domain', 'States scale (vendors, FTE, volume or cost)', 'Mentions the technical skills (SQL, Python, BI, GenAI)', 'States the type of role you want next', 'Contains no vague adjectives without evidence'], { scnNote: true }),
+  rub('Write <b>3 resume bullets</b> using action + scale + result. Use real numbers or [X] placeholders.', ['Each bullet starts with a strong verb', 'Each includes scale (volume, FTE, cost, vendors)', 'At least two include a measured result', 'At least one shows technical work (SQL, Python, dashboards)', 'Is specific, not generic'], { scnNote: true }),
+  rub('Write your <b>60-second "Tell me about yourself"</b> answer.', ['Starts with present role and scale', 'Gives a short career arc (engineer to program manager)', 'Mentions skills built recently (SQL, Python, BI, GenAI) with an example', 'Explains what you want next and why', 'Ends with a clear link to this role'], { scnNote: true }),
+  rub('Write your <b>reason for leaving</b> and your <b>salary answer</b> (2 to 4 sentences each).', ['Reason is positive and growth-focused, not complaining', 'Salary answer avoids stating current pay first', 'Salary answer references a researched range for the role', 'Is calm and professional in tone'], { scnNote: true })
+], ['talk']);
+
+D(40, 'Mock interview and job search launch plan', `
+<p>Final day. Run a <b>45-minute mock interview</b> with a friend or an AI interviewer (paste the job description and ask for questions on SQL, program management and behaviour). Then convert the plan into a calendar.</p>
+<ul>
+<li><b>Target list:</b> 20 companies across AI data operations, logistics/e-commerce, mobility, and GCC vendor-management roles.</li>
+<li><b>Referrals first:</b> message 5 people you know (current or former colleagues) before applying cold.</li>
+<li><b>Keep skills fresh:</b> 2 hours a week of SQL, one portfolio project per quarter.</li>
+</ul>`, [
+  rub('Write your <b>job search plan for the next 30 days</b>: target roles, 5 companies you will start with, weekly application numbers, and referral actions.', ['Names target role titles', 'Lists at least 5 specific companies or company types', 'Sets weekly numbers (applications, referrals, practice)', 'Includes referral outreach', 'Includes keeping skills fresh'], { scnNote: true }),
+  rub('Write a short <b>referral message</b> (4 to 5 sentences) to a former colleague asking for an introduction.', ['Opens with a genuine connection or context', 'States clearly what role or team you are interested in', 'Gives one line on your value (scale, skills)', 'Makes a specific, easy ask', 'Is polite and brief'], { scnNote: true }),
+  rub('Write your <b>30-60-90 day plan</b> for a new program manager role (3 lines each).', ['30 days: learn the process, data, stakeholders', '60 days: baseline metrics, quick wins', '90 days: an improvement or automation delivered with a measured result', 'Mentions vendor and stakeholder relationships', 'Is specific and measurable'], { scnNote: true }),
+  mcq('You get an offer lower than expected. Best first step?', ['Reject immediately', 'Thank them, ask for time and negotiate using researched ranges and your evidence of value', 'Accept without discussion', 'Threaten to leave'], 1, 'Stay positive, take time, and negotiate on market data and the value you bring.')
+], ['talk']);
+
+DAYS.forEach(day => day.tasks.forEach((t, i) => { t.id = 'd' + day.d + 't' + (i + 1); }));
+DAYS.forEach(day => { day.dl = (day.d === 6 || day.d === 12 || (day.d >= 22 && day.d <= 31) || day.d === 1 || day.d === 15); });
+const PHASES = [
+  { n: 'SQL basics', a: 1, b: 7 }, { n: 'Advanced SQL', a: 8, b: 14 }, { n: 'Python & ML', a: 15, b: 21 }, { n: 'Power BI', a: 22, b: 26 },
+  { n: 'Tableau', a: 27, b: 31 }, { n: 'Six Sigma', a: 32, b: 33 }, { n: 'GenAI ops', a: 34, b: 35 }, { n: 'Git & interviews', a: 36, b: 40 }
+];
+
+/* ===== scen.js : random practical scenarios (no DOM) ===== */
+const NAMES = [['Alpha Geo', 'Hyderabad'], ['Beta Maps', 'Bengaluru'], ['Gamma Data', 'Pune'], ['Delta Nav', 'Chennai'], ['Epsilon GIS', 'Mumbai'], ['Zeta Atlas', 'Noida']];
+const SMONTHS = ['2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'];
+const LASTM = '2026-10';
+
+function genData(seed) {
+  const r = mulberry32(seed), rnd = (a, b) => a + (b - a) * r(), ri = (a, b) => Math.floor(rnd(a, b + 0.999999));
+  const idx = [0, 1, 2, 3, 4, 5];
+  for (let i = 5; i > 0; i--) { const j = ri(0, i); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const codes = ['A', 'B', 'C', 'D'], slas = [4, 4.5, 5, 5.5];
+  const vendors = codes.map((cd, i) => [cd, NAMES[idx[i]][0], NAMES[idx[i]][1], slas[ri(0, 3)]]);
+  const kpi = [], defects = []; let id = 1;
+  codes.forEach(cd => {
+    const baseT = ri(6000, 14000), baseE = rnd(3, 7), ar = rnd(0.09, 0.11), perFte = rnd(280, 330), cpf = ri(58, 66) * 1000;
+    SMONTHS.forEach((m, i) => {
+      const tasks = Math.round(baseT * (1 + 0.02 * i + rnd(-0.03, 0.03)));
+      const aud = Math.round(tasks * ar);
+      let er = baseE + rnd(-1.5, 1.5); if (r() < 0.2) er += rnd(1.5, 3);
+      er = Math.max(1.5, Math.min(11, er));
+      const errs = Math.max(1, Math.round(aud * er / 100));
+      const fte = Math.round(tasks / perFte);
+      const cost = Math.round(fte * cpf * rnd(0.97, 1.03) / 1000) * 1000;
+      kpi.push([cd, m, tasks, aud, errs, fte, cost]);
+      const nd = ri(0, 3);
+      for (let k = 0; k < nd; k++) { const cat = ['Geometry', 'Attribute', 'Topology'][ri(0, 2)], sv = r(); defects.push([id++, cd, m, cat, sv < 0.4 ? 'High' : sv < 0.75 ? 'Medium' : 'Low']); }
+    });
+  });
+  return { vendor_kpi: kpi, defects, vendors };
+}
+
+const SCN = [];
+const T = (id, cat, min, make) => SCN.push({ id, cat, min, make });
+const KK = d => d.vendor_kpi.map(x => ({ v: x[0], m: x[1], t: x[2], a: x[3], e: x[4], f: x[5], c: x[6], rate: 100 * x[4] / x[3], cpt: x[6] / x[2] }));
+const pickV = (d, r) => d.vendors[Math.floor(r() * d.vendors.length)];
+const vname = (d, code) => d.vendors.find(v => v[0] === code)[1];
+const ER_ = '100.0 * errors_found / tasks_audited';
+const distinct = (arr, dp = 2) => new Set(arr.map(x => x.toFixed(dp))).size === arr.length;
+const BIT = '<p class="note">Download this scenario\'s three CSV files below, load them into <b>Power BI or Tableau</b> (relate the tables on <code>vendor</code>), build what is asked and type the value you see.</p>';
+
+/* ---------- SQL ---------- */
+T('q1', 'sql', 1, (d, r) => {
+  const k = KK(d), V = pickV(d, r)[0], es = k.filter(x => x.v === V).map(x => x.e).sort((a, b) => a - b);
+  if (new Set(es).size < es.length) return null; const N = es[2];
+  return { type: 'sql', prompt: `For vendor <b>${V}</b>, list <code>month</code> and <code>errors_found</code> for months where errors_found is above <b>${N}</b>. Highest errors first.`, ref: `SELECT month, errors_found FROM vendor_kpi WHERE vendor='${V}' AND errors_found > ${N} ORDER BY errors_found DESC`, ordered: true };
+});
+T('q2', 'sql', 2, (d, r) => {
+  const k = KK(d), tot = {}; k.forEach(x => tot[x.v] = (tot[x.v] || 0) + x.e);
+  const vals = Object.values(tot).sort((a, b) => a - b); if (new Set(vals).size < 4) return null; const N = Math.floor((vals[1] + vals[2]) / 2);
+  return { type: 'sql', prompt: `Show each vendor's total tasks delivered and total errors as <code>vendor, total_tasks, total_errors</code>, only for vendors with total errors <b>above ${N}</b>. Sort by vendor.`, ref: `SELECT vendor, SUM(tasks_delivered) AS total_tasks, SUM(errors_found) AS total_errors FROM vendor_kpi GROUP BY vendor HAVING SUM(errors_found) > ${N} ORDER BY vendor`, ordered: true, must: [{ re: 'HAVING', label: 'HAVING' }] };
+});
+T('q3', 'sql', 3, (d, r) => {
+  const T1 = [5, 6][Math.floor(r() * 2)], T2 = [3.5, 4, 4.5][Math.floor(r() * 3)];
+  const k = KK(d).filter(x => x.m === LASTM); if (new Set(k.map(x => x.rate > T1 ? 'R' : x.rate >= T2 ? 'A' : 'G')).size < 2) return null;
+  return { type: 'sql', prompt: `For <code>${LASTM}</code>, show <code>vendor</code>, <code>err_pct</code> (2 decimals) and <code>status</code>: <b>Red</b> if the error rate is above ${T1}%, <b>Amber</b> if ${T2}% or more, otherwise <b>Green</b>. Sort by vendor.`, ref: `SELECT vendor, ROUND(${ER_},2) AS err_pct, CASE WHEN ${ER_} > ${T1} THEN 'Red' WHEN ${ER_} >= ${T2} THEN 'Amber' ELSE 'Green' END AS status FROM vendor_kpi WHERE month='${LASTM}' ORDER BY vendor`, ordered: true, must: [{ re: 'CASE', label: 'CASE WHEN' }] };
+});
+T('q4', 'sql', 4, (d, r) => {
+  const M = SMONTHS[3 + Math.floor(r() * 3)];
+  if (d.defects.filter(x => x[2] === M && x[4] === 'High').length < 1) return null;
+  return { type: 'sql', prompt: `For <code>${M}</code>, count the <b>High</b> severity defects per vendor. Columns: <code>vendor_name, high_defects</code>. Include vendors with zero. Most defects first, ties by vendor_name.`, ref: `SELECT v.vendor_name, COUNT(d.defect_id) AS high_defects FROM vendors v LEFT JOIN defects d ON d.vendor=v.vendor AND d.month='${M}' AND d.severity='High' GROUP BY v.vendor_name ORDER BY high_defects DESC, v.vendor_name`, ordered: true, must: [{ re: 'LEFT\\s+JOIN', label: 'LEFT JOIN' }] };
+});
+T('q5', 'sql', 5, (d) => {
+  const k = KK(d).filter(x => x.m === LASTM), avg = k.reduce((s, x) => s + x.cpt, 0) / k.length, n = k.filter(x => x.cpt > avg).length;
+  if (n < 1 || n > 3) return null;
+  return { type: 'sql', prompt: `Which vendors had a <code>${LASTM}</code> <b>cost per task</b> (cost_inr / tasks_delivered) above the <b>average cost per task of all vendors that month</b>? Column: <code>vendor</code>. Sort by vendor.`, ref: `SELECT vendor FROM vendor_kpi WHERE month='${LASTM}' AND 1.0*cost_inr/tasks_delivered > (SELECT AVG(1.0*cost_inr/tasks_delivered) FROM vendor_kpi WHERE month='${LASTM}') ORDER BY vendor`, ordered: true };
+});
+T('q6', 'sql', 9, (d) => {
+  const k = KK(d).filter(x => x.m === LASTM); if (!distinct(k.map(x => x.t / x.f), 1)) return null;
+  return { type: 'sql', prompt: `For <code>${LASTM}</code>, rank vendors by <b>tasks per FTE</b> (tasks_delivered / fte), highest first. Columns: <code>vendor, tasks_per_fte</code> (1 decimal), <code>rnk</code> (1 = highest). Sort by rnk.`, ref: `SELECT vendor, ROUND(1.0*tasks_delivered/fte,1) AS tasks_per_fte, RANK() OVER (ORDER BY 1.0*tasks_delivered/fte DESC) AS rnk FROM vendor_kpi WHERE month='${LASTM}' ORDER BY rnk`, ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] };
+});
+T('q7', 'sql', 10, (d, r) => {
+  const N = [1, 1.5, 2][Math.floor(r() * 3)], k = KK(d); let n = 0;
+  d.vendors.forEach(v => { const rs = k.filter(x => x.v === v[0]); for (let i = 1; i < rs.length; i++) if (rs[i].rate - rs[i - 1].rate > N) n++; });
+  if (n < 1 || n > 8) return null;
+  return { type: 'sql', prompt: `Find vendor-months where the error rate <b>rose by more than ${N} percentage points</b> versus the same vendor's previous month. Columns: <code>vendor, month, change</code> (2 decimals). Sort by vendor, month.`, ref: `WITH r AS (SELECT vendor, month, ${ER_} AS e FROM vendor_kpi), c AS (SELECT vendor, month, e - LAG(e) OVER (PARTITION BY vendor ORDER BY month) AS change FROM r) SELECT vendor, month, ROUND(change,2) AS change FROM c WHERE change > ${N} ORDER BY vendor, month`, ordered: true, must: [{ re: 'LAG', label: 'LAG()' }] };
+});
+T('q8', 'sql', 11, (d, r) => {
+  const V = pickV(d, r)[0];
+  return { type: 'sql', prompt: `Running total of <code>cost_inr</code> for vendor <b>${V}</b>. Columns: <code>month, cost_inr, running_cost</code>. Sort by month.`, ref: `SELECT month, cost_inr, SUM(cost_inr) OVER (ORDER BY month) AS running_cost FROM vendor_kpi WHERE vendor='${V}' ORDER BY month`, ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] };
+});
+T('q9', 'sql', 13, (d) => {
+  const k = KK(d), by = {}; k.forEach(x => { by[x.m] = by[x.m] || { e: 0, a: 0 }; by[x.m].e += x.e; by[x.m].a += x.a; });
+  if (!distinct(Object.values(by).map(x => 100 * x.e / x.a), 3)) return null;
+  return { type: 'sql', prompt: `Portfolio summary per month: <code>month, total_errors, total_audited, overall_err_pct</code> (sum of errors / sum of audited, 2 decimals) and <code>worst_rank</code> (1 = month with the highest overall error rate). Sort by month.`, ref: `WITH m AS (SELECT month, SUM(errors_found) AS te, SUM(tasks_audited) AS ta FROM vendor_kpi GROUP BY month) SELECT month, te AS total_errors, ta AS total_audited, ROUND(100.0*te/ta,2) AS overall_err_pct, RANK() OVER (ORDER BY 1.0*te/ta DESC) AS worst_rank FROM m ORDER BY month`, ordered: true, must: [{ re: 'OVER', label: 'a window function (OVER)' }] };
+});
+T('q10', 'sql', 13, (d) => {
+  const k = KK(d).filter(x => x.m === LASTM); const br = k.filter(x => x.rate > d.vendors.find(v => v[0] === x.v)[3]).length;
+  if (br < 1 || br === k.length) return null;
+  return { type: 'sql', prompt: `For each vendor's <b>latest month</b>: <code>vendor_name, err_pct</code> (2 decimals), <code>sla_error_pct</code> and <code>sla_status</code> ('Breach' if err_pct is above the SLA, otherwise 'OK'). Sort by vendor_name.`, ref: `WITH l AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY vendor ORDER BY month DESC) AS rn FROM vendor_kpi) SELECT v.vendor_name, ROUND(${ER_.replace('errors_found', 'l.errors_found').replace('tasks_audited', 'l.tasks_audited')},2) AS err_pct, v.sla_error_pct, CASE WHEN ${ER_.replace('errors_found', 'l.errors_found').replace('tasks_audited', 'l.tasks_audited')} > v.sla_error_pct THEN 'Breach' ELSE 'OK' END AS sla_status FROM l JOIN vendors v ON v.vendor=l.vendor WHERE l.rn=1 ORDER BY v.vendor_name`, ordered: true };
+});
+
+/* ---------- Python ---------- */
+const PYS = "<p class=\"note\">Scenario data is already loaded as <code>df</code> (vendor_kpi), <code>defects</code> and <code>vendors</code>. Assign your answer to <code>result</code>.</p>";
+const RAGF = "def rag(x, hi, lo):\n    if x > hi:\n        return 'Red'\n    elif x >= lo:\n        return 'Amber'\n    return 'Green'\n";
+T('p1', 'py', 15, () => ({ type: 'py', prompt: PYS + 'Set <code>result</code> to the <b>average monthly error rate %</b> per vendor (errors_found / tasks_audited * 100), rounded to 2 decimals.', ref: "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nresult = df.groupby('vendor')['err_pct'].mean().round(2)" }));
+T('p2', 'py', 17, (d, r) => {
+  const T1 = [5, 6][Math.floor(r() * 2)], T2 = [3.5, 4, 4.5][Math.floor(r() * 3)];
+  const k = KK(d).filter(x => x.m === LASTM); if (new Set(k.map(x => x.rate > T1 ? 'R' : x.rate >= T2 ? 'A' : 'G')).size < 2) return null;
+  return { type: 'py', prompt: PYS + `For <code>${LASTM}</code> only, set <code>result</code> to a table with columns <code>vendor, status</code>: Red if error rate is above ${T1}%, Amber if ${T2}% or more, else Green. Use <code>apply</code>.`, ref: `df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\n${RAGF}df['status'] = df['err_pct'].apply(lambda x: rag(x, ${T1}, ${T2}))\nresult = df[df['month'] == '${LASTM}'][['vendor', 'status']]` };
+});
+T('p3', 'py', 17, () => ({ type: 'py', prompt: PYS + 'Build a pivot table: rows = vendor, columns = month, values = error rate % rounded to 2 decimals. Set <code>result</code> to it.', ref: "df['err_pct'] = 100 * df['errors_found'] / df['tasks_audited']\nresult = df.pivot(index='vendor', columns='month', values='err_pct').round(2)" }));
+T('p4', 'py', 20, (d, r) => {
+  const N = [1, 1.5, 2][Math.floor(r() * 3)], k = KK(d); let n = 0;
+  d.vendors.forEach(v => { const rs = k.filter(x => x.v === v[0]); for (let i = 1; i < rs.length; i++) if (rs[i].rate - rs[i - 1].rate > N) n++; });
+  if (n < 1 || n > 8) return null;
+  return { type: 'py', prompt: PYS + `<code>result</code> = vendor-months where the error rate rose by <b>more than ${N} points</b> vs the same vendor's previous month. Columns: <code>vendor, month, change</code>.`, ref: `d = df.sort_values(['vendor', 'month']).copy()\nd['err_pct'] = 100 * d['errors_found'] / d['tasks_audited']\nd['change'] = d.groupby('vendor')['err_pct'].diff()\nresult = d[d['change'] > ${N}][['vendor', 'month', 'change']]` };
+});
+T('p5', 'py', 20, (d) => {
+  const k = KK(d); const n = k.filter(x => x.rate > d.vendors.find(v => v[0] === x.v)[3]).length; if (n < 1) return null;
+  return { type: 'py', prompt: PYS + 'Join <code>df</code> to <code>vendors</code>. <code>result</code> = per <code>vendor_name</code> the number of months where error rate exceeded that vendor\'s <code>sla_error_pct</code>, columns <code>vendor_name, breaches</code> (only vendors with 1 or more).', ref: "m = df.merge(vendors, on='vendor')\nm['err_pct'] = 100 * m['errors_found'] / m['tasks_audited']\nb = m[m['err_pct'] > m['sla_error_pct']]\nresult = b.groupby('vendor_name').size().reset_index(name='breaches')" };
+});
+
+/* ---------- Power BI / Tableau ---------- */
+T('b1', 'bi', 22, (d) => {
+  const k = KK(d), v = 100 * k.reduce((s, x) => s + x.e, 0) / k.reduce((s, x) => s + x.a, 0);
+  return { type: 'num', dl: true, prompt: BIT + 'What is the <b>overall error rate %</b> (sum of errors / sum of audited, all vendors and months)? 2 decimals.', answer: +v.toFixed(2), tol: 0.02, hint: 'Rate of sums, not an average of monthly rates.' };
+});
+T('b2', 'bi', 22, (d, r) => {
+  const V = pickV(d, r), k = KK(d).find(x => x.v === V[0] && x.m === LASTM);
+  return { type: 'num', dl: true, prompt: BIT + `What is the <b>total cost_inr</b> of <b>${V[1]}</b> in <code>${LASTM}</code>?`, answer: k.c, tol: 1 };
+});
+T('b3', 'bi', 23, (d) => {
+  const k = KK(d), n = k.filter(x => x.rate > d.vendors.find(v => v[0] === x.v)[3]).length; if (n < 1) return null;
+  return { type: 'num', dl: true, prompt: BIT + 'How many <b>vendor-months breach their SLA</b> (error rate above that vendor\'s <code>sla_error_pct</code>)?', answer: n, tol: 0.1, hint: 'Bring sla_error_pct into the KPI table with a relationship (RELATED in Power BI, a join in Tableau).' };
+});
+T('b4', 'bi', 24, (d) => {
+  const k = KK(d), by = {}; k.forEach(x => { by[x.v] = by[x.v] || { c: 0, t: 0 }; by[x.v].c += x.c; by[x.v].t += x.t; });
+  const arr = d.vendors.map(v => ({ n: v[1], cpt: by[v[0]].c / by[v[0]].t })).sort((a, b) => a.cpt - b.cpt);
+  if (arr[1].cpt - arr[0].cpt < 0.5) return null;
+  return { type: 'text', dl: true, prompt: BIT + 'Which vendor has the <b>lowest overall cost per task</b> (total cost / total tasks over all months)? Type the <code>vendor_name</code>.', answer: arr[0].n };
+});
+T('b5', 'bi', 24, (d, r) => {
+  const cat = ['Geometry', 'Attribute', 'Topology'][Math.floor(r() * 3)], n = d.defects.filter(x => x[3] === cat && x[4] === 'High').length; if (n < 2) return null;
+  return { type: 'num', dl: true, prompt: BIT + `How many <b>High</b> severity defects are in the <b>${cat}</b> category (all months, all vendors)?`, answer: n, tol: 0.1 };
+});
+
+/* ---------- Six Sigma ---------- */
+T('x1', 'six', 32, (d, r) => {
+  const V = pickV(d, r), k = KK(d).find(x => x.v === V[0] && x.m === LASTM), op = [1, 2, 3, 4][Math.floor(r() * 4)], v = k.e / (k.a * op) * 1e6;
+  return { type: 'num', prompt: `${V[1]} in <code>${LASTM}</code>: <b>${k.e}</b> errors found in <b>${k.a}</b> audited tasks, with <b>${op}</b> defect opportunit${op === 1 ? 'y' : 'ies'} per task. What is the <b>DPMO</b> (nearest whole number)?`, answer: Math.round(v), tol: Math.max(2, v * 0.003), hint: 'DPMO = defects / (units x opportunities) x 1,000,000.' };
+});
+T('x2', 'six', 32, (d, r) => {
+  const V = pickV(d, r), k = KK(d).find(x => x.v === V[0] && x.m === LASTM), dp = k.e / k.a * 1e6; if (dp < 1000 || dp > 200000) return null;
+  return { type: 'num', prompt: `${V[1]} had <b>${k.e}</b> errors in <b>${k.a}</b> audited tasks (one opportunity per task). What is its <b>sigma level</b> including the 1.5 shift? 2 decimals.`, answer: +sigmaLevel(dp).toFixed(2), tol: 0.05, hint: 'DPMO first, then NORM.S.INV(1 - DPMO/1,000,000) + 1.5.' };
+});
+T('x3', 'six', 33, (d) => {
+  const cnt = {}; d.defects.forEach(x => cnt[x[3]] = (cnt[x[3]] || 0) + 1); const v = Object.values(cnt).sort((a, b) => b - a); if (d.defects.length < 8 || v[0] === v[1]) return null;
+  return { type: 'num', prompt: `In this scenario's <code>defects</code> table (${d.defects.length} defects): what <b>% of all defects</b> come from the single most common category? 1 decimal.`, answer: +(100 * v[0] / d.defects.length).toFixed(1), tol: 0.1, hint: 'First step of a Pareto: count by category, take the biggest, divide by the total.' };
+});
+
+/* ---------- GenAI evaluation ---------- */
+T('a1', 'ai', 34, (d, r) => {
+  const cats = ['Geometry', 'Attribute', 'Topology'], n = 12, gold = [], pred = [];
+  for (let i = 0; i < n; i++) gold.push(cats[Math.floor(r() * 3)]);
+  for (let i = 0; i < n; i++) pred.push(gold[i]);
+  const wrong = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].sort(() => r() - 0.5).slice(0, 2 + Math.floor(r() * 3));
+  wrong.forEach(i => { pred[i] = cats[(cats.indexOf(gold[i]) + 1 + Math.floor(r() * 2)) % 3]; });
+  const topo = gold.filter(g => g === 'Topology').length; if (topo < 2) return null;
+  const setup = 'gold = ' + JSON.stringify(gold) + '\npred = ' + JSON.stringify(pred);
+  return { type: 'py', setup, prompt: PYS + 'An LLM labelled 12 audit comments (<code>pred</code>) and you labelled them (<code>gold</code>); both lists are defined. Set <code>result = {\'accuracy\': ..., \'topology_recall\': ...}</code> where topology_recall = of the comments you labelled Topology, the fraction the LLM also labelled Topology.', ref: "tp = sum(1 for g, p in zip(gold, pred) if g == 'Topology' and p == 'Topology')\nn = sum(1 for g in gold if g == 'Topology')\nacc = sum(1 for g, p in zip(gold, pred) if g == p) / len(gold)\nresult = {'accuracy': acc, 'topology_recall': tp / n}" };
+});
+
+/* ---------- Interview talk ---------- */
+const TALKR = ['States what happened with numbers (from and to)', 'Gives 2 or 3 plausible root causes and how you would verify them', 'States immediate containment and the corrective action with an owner and date', 'States what you need from the director or client (decision, escalation, support)', 'Is concise, calm and in plain language'];
+T('t1', 'talk', 37, (d) => {
+  const k = KK(d); let best = null;
+  d.vendors.forEach(v => { const rs = k.filter(x => x.v === v[0]); for (let i = 1; i < rs.length; i++) { const ch = rs[i].rate - rs[i - 1].rate; if (!best || ch > best.ch) best = { v: v[1], a: rs[i - 1].rate, b: rs[i].rate, m: rs[i].m, ch }; } });
+  return { type: 'rubric', prompt: `<b>Situation:</b> ${best.v}'s error rate rose from <b>${best.a.toFixed(1)}%</b> to <b>${best.b.toFixed(1)}%</b> in <code>${best.m}</code>. You have 90 seconds with your director. Say it aloud, then write the key points: what happened, likely causes, actions and what you need.`, rubric: TALKR };
+});
+T('t2', 'talk', 37, (d, r) => {
+  const V = pickV(d, r), k = KK(d).filter(x => x.v === V[0]), cost = (k[5].cpt - k[0].cpt) / k[0].cpt * 100;
+  return { type: 'rubric', prompt: `<b>Situation:</b> ${V[1]}'s cost per task changed by <b>${cost.toFixed(1)}%</b> between ${k[0].m} and ${k[5].m} while its error rate moved from ${k[0].rate.toFixed(1)}% to ${k[5].rate.toFixed(1)}%. A finance partner asks whether the vendor is getting better value for money. Answer in 90 seconds, then write the key points.`, rubric: ['Reads cost and quality together, not separately', 'Names the facts (cost per task, error rate, volume change)', 'Raises possible explanations (volume, FTE mix, rework, one-off effects)', 'Proposes a next step to confirm (data cut, vendor review)', 'Gives a clear overall view without overclaiming'] };
+});
+
+/* ---------- generator ---------- */
+function makeScenario(day, seed, cats) {
+  const pool = SCN.filter(t => t.min <= day && cats.includes(t.cat));
+  if (!pool.length) return null;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const s = (seed + attempt * 7919) >>> 0, r = mulberry32(s), tpl = pool[Math.floor(r() * pool.length)], data = genData(s);
+    const t = tpl.make(data, mulberry32(s ^ 0x9e3779b9));
+    if (t) return Object.assign({}, t, { data, tpl: tpl.id, seed: s, id: 'scn-' + tpl.id + '-' + s });
+  }
+  return null;
+}
+
+const HARNESS_PY = "import json, io, contextlib, traceback\nimport pandas as pd\nimport numpy as np\n\n\ndef _cell(v):\n    if v is None:\n        return None\n    if isinstance(v, (bool, np.bool_)):\n        return bool(v)\n    if isinstance(v, (int, np.integer)):\n        return int(v)\n    if isinstance(v, (float, np.floating)):\n        f = float(v)\n        return None if f != f else f\n    try:\n        if pd.isna(v):\n            return None\n    except Exception:\n        pass\n    return str(v)\n\n\ndef _rows(r):\n    if isinstance(r, pd.Series):\n        r = r.to_frame()\n    if isinstance(r, pd.DataFrame):\n        if r.index.name is not None or isinstance(r.index, pd.MultiIndex):\n            r = r.reset_index()\n        else:\n            r = r.reset_index(drop=True)\n        return [[_cell(v) for v in row] for row in r.itertuples(index=False, name=None)]\n    if isinstance(r, dict):\n        return [[str(k), _cell(v)] for k, v in sorted(r.items(), key=lambda kv: str(kv[0]))]\n    if isinstance(r, (list, tuple, set, np.ndarray)):\n        items = sorted(r, key=str) if isinstance(r, set) else list(r)\n        out = []\n        for it in items:\n            if isinstance(it, (list, tuple, np.ndarray)):\n                out.append([_cell(v) for v in it])\n            else:\n                out.append([_cell(it)])\n        return out\n    return [[_cell(r)]]\n\n\ndef _mk(data, setup):\n    ns = {\"pd\": pd, \"np\": np}\n    for k, rows in data.items():\n        ns[k] = pd.DataFrame(rows)\n    if setup:\n        exec(compile(setup, \"<setup>\", \"exec\"), ns)\n    return ns\n\n\ndef run_task(setup, user, post, ref, data_json):\n    data = json.loads(data_json)\n    out = {\"ok\": True, \"error\": None, \"stdout\": \"\", \"user\": None, \"ref\": None}\n    ns = _mk(data, setup)\n    buf = io.StringIO()\n    try:\n        with contextlib.redirect_stdout(buf):\n            exec(compile(user, \"<your code>\", \"exec\"), ns)\n            if post:\n                exec(compile(post, \"<check>\", \"exec\"), ns)\n    except Exception as e:\n        line = None\n        for fr in traceback.extract_tb(e.__traceback__):\n            if fr.filename == \"<your code>\":\n                line = fr.lineno\n        out[\"ok\"] = False\n        out[\"error\"] = type(e).__name__ + \": \" + str(e) + ((\" (your code, line %d)\" % line) if line else \"\")\n    out[\"stdout\"] = buf.getvalue()[-2000:]\n    if out[\"ok\"]:\n        if \"result\" not in ns:\n            out[\"ok\"] = False\n            out[\"error\"] = \"Your code must assign the final answer to a variable named result.\"\n        else:\n            try:\n                out[\"user\"] = _rows(ns[\"result\"])\n            except Exception as e:\n                out[\"ok\"] = False\n                out[\"error\"] = \"Could not read your result: \" + str(e)\n    if ref:\n        ns2 = _mk(data, setup)\n        exec(compile(ref, \"<ref>\", \"exec\"), ns2)\n        out[\"ref\"] = _rows(ns2[\"result\"])\n    return json.dumps(out)\n";
+/* ===== app.js : UI, engines, validation, progress ===== */
+const KEY = 'dct.v1';
+const SQLJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/';
+const PYO_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const $ = s => document.querySelector(s);
+const TOTAL_DAYS = DAYS.length;
+
+/* ---------- state ---------- */
+let S = { tasks: {}, drafts: {}, scn: {}, scnDone: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+const TASKS = {};            // id -> {t, data}
+let curDay = null;
+
+/* ---------- engines ---------- */
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src + '. Check your internet connection.')); document.head.appendChild(s); }); }
+const SQLENG = {
+  ready: null, SQL: null,
+  async init() { if (window.__TEST_ENGINES__) return; if (!this.ready) this.ready = loadScript(SQLJS_BASE + 'sql-wasm.js').then(() => initSqlJs({ locateFile: f => SQLJS_BASE + f })).then(SQL => { this.SQL = SQL; }); return this.ready; },
+  async run(data, q) {
+    if (window.__TEST_ENGINES__) return window.__TEST_ENGINES__.sql(buildSetupSQL(data), q);
+    await this.init(); const db = new this.SQL.Database();
+    try { db.exec(buildSetupSQL(data)); const res = db.exec(q); const last = res.length ? res[res.length - 1] : { columns: [], values: [] }; return { cols: last.columns, rows: last.values }; }
+    finally { db.close(); }
+  }
+};
+const PYENG = {
+  ready: null, py: null,
+  async init(notify) {
+    if (window.__TEST_ENGINES__) return;
+    if (!this.ready) this.ready = (async () => {
+      if (notify) notify('Loading the Python engine (first time only, about 30 seconds)...');
+      await loadScript(PYO_BASE + 'pyodide.js'); const py = await loadPyodide({ indexURL: PYO_BASE });
+      if (notify) notify('Loading pandas...'); await py.loadPackage(['pandas', 'numpy']); py.runPython(HARNESS_PY); this.py = py;
+    })();
+    return this.ready;
+  },
+  async run(task, data, code, withRef, notify) {
+    const args = [task.setup || '', code, task.post || '', withRef ? task.ref : '', JSON.stringify(pyData(data))];
+    if (window.__TEST_ENGINES__) return JSON.parse(await window.__TEST_ENGINES__.py(...args));
+    await this.init(notify); const fn = this.py.globals.get('run_task'); const out = fn(...args); fn.destroy && fn.destroy(); return JSON.parse(out);
+  }
+};
+
+/* ---------- validation ---------- */
+const stripSql = s => s.replace(/--.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+function missingMust(task, code) { return (task.must || []).filter(m => !new RegExp(m.re, 'i').test(code)).map(m => m.label); }
+const normTxt = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '');
+function tableHTML(cols, rows, max = 30) {
+  if (!rows.length) return '<p class="muted">(no rows)</p>';
+  return '<div class="tw"><table class="res"><thead><tr>' + cols.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.slice(0, max).map(r => '<tr>' + r.map(v => '<td>' + esc(v === null ? 'NULL' : (typeof v === 'number' && !Number.isInteger(v) ? +v.toFixed(4) : v)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' + (rows.length > max ? `<p class="muted">Showing ${max} of ${rows.length} rows.</p>` : '');
+}
+
+async function doRun(id, notify) {
+  const { t, data } = TASKS[id], code = $('#in-' + id).value;
+  if (t.type === 'sql') { const r = await SQLENG.run(data, code); return tableHTML(r.cols, r.rows) + `<p class="muted">${r.rows.length} row${r.rows.length === 1 ? '' : 's'}.</p>`; }
+  const o = await PYENG.run(t, data, code, false, notify);
+  let h = ''; if (o.stdout) h += '<pre class="out">' + esc(o.stdout) + '</pre>';
+  if (!o.ok) return h + '<p class="bad">' + esc(o.error) + '</p>';
+  return h + '<p class="muted">result:</p>' + tableHTML(['value'].concat([]).length ? (o.user[0] || []).map((_, i) => 'col ' + (i + 1)) : [], o.user, 20);
+}
+
+async function validate(id, notify) {
+  const { t, data } = TASKS[id], v = key => $('#in-' + id) ? $('#in-' + id).value : '';
+  if (t.type === 'mcq') {
+    const sel = document.querySelector(`input[name="o-${id}"]:checked`); if (!sel) return { ok: false, msg: 'Pick an option first.', soft: true };
+    const ok = +sel.value === t.answer; return { ok, msg: ok ? 'Correct.' : 'Not quite.', explain: t.why, ans: +sel.value };
+  }
+  if (t.type === 'num') {
+    const raw = v().replace(/[,₹%\s]/g, ''); const x = parseFloat(raw); if (isNaN(x)) return { ok: false, msg: 'Type a number.', soft: true };
+    const ok = Math.abs(x - t.answer) <= (t.tol || 0.01); return { ok, msg: ok ? 'Correct.' : 'That value is not right. Re-check your build, filters and the aggregation used.', ans: x };
+  }
+  if (t.type === 'text') { const a = v().trim(); if (!a) return { ok: false, msg: 'Type your answer.', soft: true }; const ok = normTxt(a) === normTxt(t.answer); return { ok, msg: ok ? 'Correct.' : 'Not the one we are looking for. Check your build again.', ans: a }; }
+  if (t.type === 'pattern') {
+    const a = v(); if (a.trim().length < 5) return { ok: false, msg: 'Write your answer first.', soft: true };
+    const rs = t.checks.map(c_ => ({ l: c_.label, ok: new RegExp(c_.re, 'i').test(a) })), ok = rs.every(r => r.ok);
+    return { ok, msg: ok ? 'All required parts are present.' : 'Some required parts are missing:', list: rs, ans: a };
+  }
+  if (t.type === 'rubric') { const a = v().trim(); if (a.length < 60) return { ok: false, msg: 'Write a fuller answer first (at least a few sentences).', soft: true }; return { rubric: true, ans: a }; }
+  const code = v(); if (code.trim().length < 3) return { ok: false, msg: 'Write your answer first.', soft: true };
+  if (t.type === 'sql') {
+    let u, r; u = await SQLENG.run(data, code); r = await SQLENG.run(data, t.ref);
+    const miss = missingMust(t, stripSql(code)); const cmp = compareRows(u, r, !!t.ordered);
+    if (cmp.ok && miss.length) return { ok: false, msg: `The result matches, but this task asks you to use ${miss.join(', ')}.`, ans: code };
+    return { ok: cmp.ok, msg: cmp.msg, ans: code, preview: u };
+  }
+  const o = await PYENG.run(t, data, code, true, notify);
+  if (!o.ok) return { ok: false, msg: o.error, ans: code, stdout: o.stdout };
+  const cmp = compareRows({ rows: o.user }, { rows: o.ref }, !!t.ordered);
+  return { ok: cmp.ok, msg: cmp.msg, ans: code, stdout: o.stdout };
+}
+
+/* ---------- rendering helpers ---------- */
+const TYPE_LABEL = { sql: 'SQL', py: 'Python', mcq: 'Quick check', num: 'Number', text: 'Answer', pattern: 'Write it', rubric: 'Explain' };
+function lessonSchema() { return Object.keys(SCHEMA).map(t => `<code>${t}</code>(${SCHEMA[t].cols.join(', ')})`).join(' &middot; '); }
+function taskCard(t, n, data) {
+  TASKS[t.id] = { t, data };
+  const st = S.tasks[t.id] || { att: 0, pass: false };
+  let input = '';
+  const draft = S.drafts[t.id];
+  if (t.type === 'mcq') input = t.options.map((o, i) => `<label class="opt"><input type="radio" name="o-${t.id}" value="${i}"> <span>${o}</span></label>`).join('');
+  else if (t.type === 'num') input = `<input class="line" id="in-${t.id}" inputmode="decimal" autocomplete="off" placeholder="Type the number" value="${esc(draft || '')}">`;
+  else if (t.type === 'text') input = `<input class="line" id="in-${t.id}" autocomplete="off" placeholder="Type your answer" value="${esc(draft || '')}">`;
+  else if (t.type === 'sql' || t.type === 'py' || t.type === 'pattern') input = `<textarea class="code" id="in-${t.id}" spellcheck="false" rows="${t.type === 'py' ? 8 : 6}" placeholder="${t.type === 'sql' ? 'Write your SQL here' : t.type === 'py' ? 'Write your Python here' : 'Write your answer here'}">${esc(draft !== undefined ? draft : (t.starter || ''))}</textarea>`;
+  else input = `<textarea class="prose" id="in-${t.id}" rows="6" placeholder="Write your answer here">${esc(draft || '')}</textarea>`;
+  const canRun = t.type === 'sql' || t.type === 'py';
+  return `<section class="task ${st.pass ? 'done' : ''}" id="task-${t.id}" data-id="${t.id}">
+    <header><span class="num">${n}</span><span class="tag">${TYPE_LABEL[t.type] || ''}</span><span class="status">${st.pass ? 'Done' : st.att ? st.att + ' attempt' + (st.att > 1 ? 's' : '') : ''}</span></header>
+    <div class="prompt">${t.prompt}</div>
+    <div class="input">${input}</div>
+    <div class="btns">${canRun ? `<button class="btn ghost" data-act="run" data-id="${t.id}">Run (see output)</button>` : ''}<button class="btn primary" data-act="submit" data-id="${t.id}">Submit</button>
+      <button class="btn link ${st.att >= 1 && t.hint && !st.pass ? '' : 'hide'}" data-act="hint" data-id="${t.id}">Hint</button>
+      <button class="btn link ${st.att >= 2 && !st.pass && t.type !== 'rubric' ? '' : 'hide'}" data-act="solution" data-id="${t.id}">Show solution</button></div>
+    <div class="fb" id="fb-${t.id}">${st.pass ? '<p class="good">Completed earlier. You can retry for practice.</p>' : ''}</div>
+    <div class="aux" id="aux-${t.id}"></div></section>`;
+}
+
+function dayStats(d) { const day = DAYS[d - 1]; const p = day.tasks.filter(t => (S.tasks[t.id] || {}).pass).length; return { p, n: day.tasks.length, done: p === day.tasks.length }; }
+function overall() { let p = 0, n = 0, dd = 0; DAYS.forEach(day => { const s = dayStats(day.d); p += s.p; n += s.n; if (s.done) dd++; }); return { p, n, dd }; }
+function nextDay() { for (const day of DAYS) if (!dayStats(day.d).done) return day.d; return TOTAL_DAYS; }
+
+function renderSidebar() {
+  let h = '';
+  PHASES.forEach(ph => {
+    h += `<div class="phase">${esc(ph.n)}</div>`;
+    for (let d = ph.a; d <= ph.b; d++) { const s = dayStats(d), cls = s.done ? 'done' : s.p ? 'part' : ''; h += `<a href="#day-${d}" class="dayLink ${curDay === d ? 'cur' : ''} ${cls}"><span class="dot"></span><span>Day ${d}</span><small>${esc(DAYS[d - 1].title)}</small></a>`; }
+  });
+  h += '<div class="navtools"><button class="btn small" data-act="backup">Backup progress</button><button class="btn small" data-act="restore">Restore</button><button class="btn small" data-act="reset">Reset</button></div>';
+  $('#nav').innerHTML = h;
+  const o = overall(); $('#bar').style.width = (100 * o.p / o.n).toFixed(1) + '%'; $('#barText').textContent = `${o.dd} of ${TOTAL_DAYS} days done · ${o.p}/${o.n} tasks`;
+}
+
+function renderHome() {
+  curDay = null; renderSidebar(); const nd = nextDay(), o = overall();
+  $('#main').innerHTML = `<div class="home"><h1>Data Career Trainer</h1>
+  <p class="lead">Open it daily, learn the lesson, answer the tasks, and submit. You only see whether you are right, not the answers, until you have tried twice. When a day is done you get a fresh random scenario with new data to apply what you learned.</p>
+  <div class="grid">${PHASES.map(ph => `<div class="card"><b>${esc(ph.n)}</b><span>Days ${ph.a}${ph.b > ph.a ? '–' + ph.b : ''}</span></div>`).join('')}</div>
+  <p><a class="btn primary" href="#day-${nd}">${o.p ? 'Continue with Day ' + nd : 'Start Day 1'}</a></p>
+  <h3>How it works</h3><ul>
+  <li><b>SQL and Python run in your browser.</b> The first Python task takes about 30 seconds to load the engine. You need an internet connection for the engines.</li>
+  <li><b>Run</b> shows your output. <b>Submit</b> checks it against the expected result (any column names are fine, values and row order where asked matter).</li>
+  <li><b>Power BI and Tableau days</b> are built in those tools. Download the CSV files, build, and type the number you see.</li>
+  <li><b>Progress is saved in this browser.</b> Use Backup to move it between devices.</li></ul></div>`;
+  window.scrollTo(0, 0);
+}
+
+function scnCats(day) {
+  if (day.scn.includes('talk')) return ['talk'];
+  const c_ = new Set(day.scn); if (c_.size) { c_.add('sql'); if (day.d >= 15) c_.add('py'); } return [...c_];
+}
+function renderDay(d) {
+  const day = DAYS[d - 1]; curDay = d; renderSidebar();
+  const prev = d > 1 ? `<a class="btn ghost" href="#day-${d - 1}">&larr; Day ${d - 1}</a>` : '<span></span>', next = d < TOTAL_DAYS ? `<a class="btn ghost" href="#day-${d + 1}">Day ${d + 1} &rarr;</a>` : '';
+  $('#main').innerHTML = `<div class="dayhead"><div><small>Day ${d} of ${TOTAL_DAYS} · ${esc(PHASES.find(p => d >= p.a && d <= p.b).n)}</small><h1>${esc(day.title)}</h1></div></div>
+  <article class="lesson">${day.lesson}</article>
+  <div class="databar"><span class="muted">Tables: ${lessonSchema()}</span><span><button class="btn small" data-act="data" data-ctx="base">View data</button> <button class="btn small" data-act="csv" data-ctx="base">Download CSVs</button></span></div>
+  <h2>Tasks</h2><div id="tasks">${day.tasks.map((t, i) => taskCard(t, i + 1, BASE)).join('')}</div>
+  <div id="scn"></div>
+  <div class="pager">${prev}${next}</div>`;
+  renderScn(d, false); window.scrollTo(0, 0);
+}
+
+function renderScn(d, forceNew) {
+  const day = DAYS[d - 1], box = $('#scn'); if (!box) return;
+  const cats = scnCats(day); if (!cats.length) { box.innerHTML = ''; return; }
+  if (!dayStats(d).done) { box.innerHTML = `<div class="scnlock">Finish all tasks above to unlock a <b>random practical scenario</b>: fresh data every time, built to apply what you have learned up to Day ${d}.</div>`; return; }
+  let seed = S.scn[d];
+  if (forceNew || !seed) { seed = (Math.floor(Math.random() * 2e9) + 1) >>> 0; S.scn[d] = seed; save(); }
+  const sc = makeScenario(d, seed, cats); if (!sc) { box.innerHTML = '<p class="muted">No scenario available for this day.</p>'; return; }
+  sc.data && (SCNDATA[d] = sc.data);
+  const done = S.scnDone[d] || 0;
+  box.innerHTML = `<h2>Apply it: random scenario</h2><div class="scnhead"><p>New data each time, same skills. This one uses <b>fresh numbers</b> and a different vendor mix. Solve it on this data.</p>
+    <p><button class="btn small" data-act="data" data-ctx="scn">View scenario data</button> <button class="btn small" data-act="csv" data-ctx="scn">Download CSVs</button> <button class="btn small" data-act="newscn">New scenario</button> <span class="muted">Scenarios completed on this day: ${done}</span></p></div>${taskCard(Object.assign({}, sc, { id: sc.id }), '★', sc.data)}`;
+}
+const SCNDATA = {};
+
+/* ---------- data modal and CSV ---------- */
+function ctxData(ctx) { return ctx === 'scn' ? (SCNDATA[curDay] || BASE) : BASE; }
+function openData(ctx) {
+  const data = ctxData(ctx);
+  $('#modalBody').innerHTML = '<h2>Data</h2>' + Object.keys(data).map(t => `<h3>${t}</h3>` + tableHTML(SCHEMA[t].cols, data[t], 100)).join('');
+  $('#modal').classList.remove('hide');
+}
+function downloadCSVs(ctx) {
+  const data = ctxData(ctx);
+  Object.keys(data).forEach((t, i) => setTimeout(() => { const b = new Blob([csvOf(t, data[t])], { type: 'text/csv' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = t + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }, i * 350));
+}
+
+/* ---------- actions ---------- */
+function fbSet(id, html, cls) { $('#fb-' + id).innerHTML = `<div class="msg ${cls || ''}">${html}</div>`; }
+function setBusy(id, on) { document.querySelectorAll(`#task-${id} .btn`).forEach(b => b.disabled = on); }
+
+async function actRun(id) {
+  setBusy(id, true); fbSet(id, 'Running…', 'info');
+  try { fbSet(id, await doRun(id, m => fbSet(id, m, 'info')), ''); } catch (e) { fbSet(id, '<span class="bad">' + esc(e.message || e) + '</span>', 'err'); }
+  setBusy(id, false);
+}
+async function actSubmit(id) {
+  setBusy(id, true); fbSet(id, 'Checking…', 'info'); const { t } = TASKS[id];
+  let r; try { r = await validate(id, m => fbSet(id, m, 'info')); } catch (e) { fbSet(id, '<b>Error:</b> ' + esc(e.message || e), 'err'); setBusy(id, false); return; }
+  setBusy(id, false);
+  if (r.soft) { fbSet(id, esc(r.msg), 'warn'); return; }
+  if (r.rubric) { showRubric(id, r.ans); return; }
+  const st = S.tasks[id] = S.tasks[id] || { att: 0, pass: false }; st.att++; S.drafts[id] = r.ans !== undefined && typeof r.ans !== 'number' ? r.ans : String(r.ans);
+  if (r.ok) { st.pass = true; }
+  save(); finishCheck(id, r);
+}
+function finishCheck(id, r) {
+  const { t } = TASKS[id], st = S.tasks[id]; let h = `<b>${r.ok ? '✓ ' : '✗ '}${esc(r.msg)}</b>`;
+  if (r.list) h += '<ul class="chk">' + r.list.map(x => `<li class="${x.ok ? 'ok' : 'no'}">${x.ok ? '✓' : '✗'} ${esc(x.l)}</li>`).join('') + '</ul>';
+  if (r.ok && t.type === 'mcq' && r.explain) h += `<p>${r.explain}</p>`;
+  if (!r.ok && t.type === 'mcq' && st.att >= 2 && r.explain) h += `<p><b>Answer:</b> ${esc(t.options[t.answer])}. ${r.explain}</p>`;
+  if (r.stdout) h += '<pre class="out">' + esc(r.stdout) + '</pre>';
+  if (r.preview && !r.ok) h += '<p class="muted">Your result:</p>' + tableHTML(r.preview.cols, r.preview.rows, 10);
+  fbSet(id, h, r.ok ? 'good' : 'bad'); refreshCard(id); afterPass(id, r.ok);
+}
+function refreshCard(id) {
+  const { t } = TASKS[id], st = S.tasks[id] || { att: 0 }, card = $('#task-' + id); if (!card) return;
+  card.classList.toggle('done', !!st.pass); card.querySelector('.status').textContent = st.pass ? 'Done' : st.att ? st.att + ' attempt' + (st.att > 1 ? 's' : '') : '';
+  const hint = card.querySelector('[data-act="hint"]'), sol = card.querySelector('[data-act="solution"]');
+  if (hint) hint.classList.toggle('hide', !(st.att >= 1 && t.hint && !st.pass)); if (sol) sol.classList.toggle('hide', !(st.att >= 2 && !st.pass && t.type !== 'rubric'));
+}
+function afterPass(id, ok) {
+  renderSidebar(); if (!ok) return;
+  if (id.startsWith('scn-')) { S.scnDone[curDay] = (S.scnDone[curDay] || 0) + 1; save(); const sb = document.querySelector('.scnhead .muted'); if (sb) sb.textContent = 'Scenarios completed on this day: ' + S.scnDone[curDay]; return; }
+  const s = dayStats(curDay); if (s.done && document.querySelector('.scnlock')) { renderScn(curDay, false); const el = $('#scn'); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function showRubric(id, ans) {
+  const { t } = TASKS[id]; S.drafts[id] = ans; save();
+  $('#fb-' + id).innerHTML = `<div class="msg info"><b>Self-check.</b> Read your answer and tick what it really contains. Be honest, it is for you.<div class="rub">${t.rubric.map((r, i) => `<label class="opt"><input type="checkbox" data-rub="${id}" value="${i}"> <span>${esc(r)}</span></label>`).join('')}</div><p><button class="btn primary small" data-act="rubdone" data-id="${id}">Finish self-check</button></p></div>`;
+}
+function rubDone(id) {
+  const { t } = TASKS[id], n = document.querySelectorAll(`input[data-rub="${id}"]:checked`).length, tot = t.rubric.length, ok = n / tot >= 0.7;
+  const st = S.tasks[id] = S.tasks[id] || { att: 0, pass: false }; st.att++; if (ok) st.pass = true; save();
+  fbSet(id, `<b>${ok ? '✓ ' : '✗ '}${n} of ${tot} points covered.</b> ${ok ? 'Good. Say it aloud once more before moving on.' : 'Revise your answer to cover the missing points and submit again.'}`, ok ? 'good' : 'bad'); refreshCard(id); afterPass(id, ok);
+}
+function actHint(id) { const { t } = TASKS[id]; $('#aux-' + id).innerHTML = `<div class="msg warn"><b>Hint:</b> ${t.hint}</div>`; }
+function actSolution(id) {
+  const { t } = TASKS[id]; let s = '';
+  if (t.type === 'sql' || t.type === 'py') s = '<pre class="sol">' + esc(t.ref) + '</pre><p class="muted">One valid solution. Yours can differ if the result matches.</p>';
+  else if (t.type === 'pattern') s = '<pre class="sol">' + esc(t.model) + '</pre>';
+  else if (t.type === 'num' || t.type === 'text') s = '<p><b>' + esc(t.answer) + '</b></p>';
+  else if (t.type === 'mcq') s = '<p><b>' + esc(t.options[t.answer]) + '.</b> ' + t.why + '</p>';
+  $('#aux-' + id).innerHTML = `<div class="msg warn"><b>Solution:</b>${s}</div>`;
+}
+
+/* ---------- backup / reset ---------- */
+function backup() { const b = new Blob([JSON.stringify(S)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'trainer-progress-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function restore(file) { const fr = new FileReader(); fr.onload = () => { try { const o = JSON.parse(fr.result); if (!o || typeof o.tasks !== 'object') throw 0; S = Object.assign({ tasks: {}, drafts: {}, scn: {}, scnDone: {} }, o); save(); route(); alert('Progress restored.'); } catch (e) { alert('That file is not a valid progress backup.'); } }; fr.readAsText(file); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) { if (e.target.id === 'modal') $('#modal').classList.add('hide'); return; }
+  const a = el.dataset.act, id = el.dataset.id;
+  if (a === 'run') actRun(id); else if (a === 'submit') actSubmit(id); else if (a === 'hint') actHint(id); else if (a === 'solution') actSolution(id);
+  else if (a === 'rubdone') rubDone(id); else if (a === 'data') openData(el.dataset.ctx); else if (a === 'csv') downloadCSVs(el.dataset.ctx);
+  else if (a === 'newscn') renderScn(curDay, true); else if (a === 'close') $('#modal').classList.add('hide');
+  else if (a === 'backup') backup(); else if (a === 'restore') $('#file').click(); else if (a === 'menu') document.body.classList.toggle('navopen');
+  else if (a === 'reset') { if (confirm('Delete ALL progress in this browser? This cannot be undone.')) { S = { tasks: {}, drafts: {}, scn: {}, scnDone: {} }; save(); route(); } }
+});
+document.addEventListener('input', e => { const t = e.target; if (t.id && t.id.startsWith('in-')) { S.drafts[t.id.slice(3)] = t.value; clearTimeout(window.__dt); window.__dt = setTimeout(save, 400); } });
+document.addEventListener('keydown', e => {
+  const t = e.target; if (t.tagName === 'TEXTAREA' && t.classList.contains('code') && e.key === 'Tab') { e.preventDefault(); const s = t.selectionStart; t.value = t.value.slice(0, s) + '    ' + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4; }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && t.id && t.id.startsWith('in-')) { e.preventDefault(); actSubmit(t.id.slice(3)); }
+  if (e.key === 'Escape') $('#modal').classList.add('hide');
+});
+$('#file').addEventListener('change', e => { if (e.target.files[0]) restore(e.target.files[0]); e.target.value = ''; });
+function route() { document.body.classList.remove('navopen'); const m = /^#day-(\d+)$/.exec(location.hash); if (m && +m[1] >= 1 && +m[1] <= TOTAL_DAYS) renderDay(+m[1]); else renderHome(); }
+window.addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>
